@@ -1,0 +1,18 @@
+{
+  "name": "teardown",
+  "version": "1.0.0",
+  "description": "Edit Teardown mods: scenes, .vox references, info.txt and Lua scripts, with whole-mod validation.",
+  "author": {
+    "name": "transsexualdoe",
+    "url": "https://github.com/transsexualdoe"
+  },
+  "homepage": "https://github.com/transsexualdoe/teardown-mcp",
+  "repository": "https://github.com/transsexualdoe/teardown-mcp",
+  "keywords": ["mcp", "teardown", "modding", "lua", "voxel"],
+  "mcpServers": {
+    "teardown": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"]
+    }
+  }
+}

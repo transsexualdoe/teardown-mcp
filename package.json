@@ -19,6 +19,7 @@
     "@modelcontextprotocol/client": "^2.6.0",
     "@types/luaparse": "^0.2.13",
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
@@ -26,6 +27,7 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "tsc && vitest run",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "bundle": "node scripts/bundle.mjs"
   }
 }

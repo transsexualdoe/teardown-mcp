@@ -1,10 +1,27 @@
 # Teardown MCP server
 
-Lets Claude, or any other MCP client, edit Teardown mods: scenes, `.vox` references, `info.txt` and Lua scripts. It also checks a mod for problems before you launch the game.
+Lets Claude, or any other MCP client, edit Teardown mods: scenes, `.vox` references, `info.txt` and Lua scripts. It also checks a mod for problems before you launch the game. It works on the files, not inside the running editor.
 
-## Set up
+## Install as a Claude Code plugin
 
-You need Node.js 20 or newer.
+You need Node.js 20 or newer. In Claude Code:
+
+```
+/plugin install teardown --marketplace transsexualdoe/teardown-mcp
+```
+
+Or in a terminal:
+
+```powershell
+claude plugin marketplace add transsexualdoe/teardown-mcp
+claude plugin install teardown@teardown-mcp
+```
+
+Then restart Claude Code. Nothing needs building.
+
+## Set up by hand
+
+For Claude Desktop chats and other MCP clients, or to work on the code:
 
 ```powershell
 git clone https://github.com/transsexualdoe/teardown-mcp.git
@@ -81,5 +98,7 @@ An entity is chosen by exactly one of `path` (`scene/group[2]/vox[1]`), `id`, `n
 ## Development
 
 `npm test` builds the server, then runs unit tests and a full test through a real MCP client in temporary folders. If Teardown is installed, it also reads the official mods, without changing them.
+
+After changing the code, run `npm run bundle` to update the copy in `plugin/`. A test fails if you forget.
 
 The code is in `src/`: `tools/` holds the MCP tools, `xml.ts` the lossless scene parser, `validate.ts` the mod checks. See [docs/design.md](docs/design.md) for the reasons behind it.

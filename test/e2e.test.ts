@@ -7,7 +7,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.js";
 import { makeVox, put, sandbox } from "./helpers.js";
 
-/** Drives dist/index.js the way Claude does: a child process speaking MCP over stdio. */
+/** Set SERVER_ENTRY=plugin/server/index.mjs to test the plugin bundle instead of the build. */
+const entry = path.resolve(process.env.SERVER_ENTRY ?? "dist/index.js");
+
+/** Drives the server the way Claude does: a child process speaking MCP over stdio. */
 const c = sandbox({
   "mods/My 100% Mod/info.txt": "name = My Mod\r\n# note\r\nauthor = Me\r\ndescription = d\r\ntags = Map\r\n",
   "mods/My 100% Mod/main.xml": '<scene version="2.3.0"/>\n\n',
@@ -40,7 +43,7 @@ async function fails(name: string, args: Record<string, unknown>, message: RegEx
 }
 async function connect(env: Record<string, string>) {
   const cl = new Client({ name: "test", version: "1" });
-  await cl.connect(new StdioClientTransport({ command: process.execPath, args: [path.resolve("dist/index.js")], env: { ...(process.env as Record<string, string>), ...env }, stderr: "ignore" }));
+  await cl.connect(new StdioClientTransport({ command: process.execPath, args: [entry], env: { ...(process.env as Record<string, string>), ...env }, stderr: "ignore" }));
   return cl;
 }
 
@@ -169,7 +172,7 @@ describe("server over stdio", () => {
   });
 
   it("also serves clients that use the older initialize handshake", async () => {
-    const p = spawn(process.execPath, [path.resolve("dist/index.js")], { env: { ...process.env, TEARDOWN_MODS_DIR: c.modsDir }, stdio: ["pipe", "pipe", "ignore"] });
+    const p = spawn(process.execPath, [entry], { env: { ...process.env, TEARDOWN_MODS_DIR: c.modsDir }, stdio: ["pipe", "pipe", "ignore"] });
     let out = "";
     const replies = new Promise<any[]>((done) => p.stdout.on("data", (d) => { out += d; const l = out.trim().split("\n"); if (l.length >= 2) done(l.map((x) => JSON.parse(x))); }));
     const send = (m: object) => p.stdin.write(JSON.stringify({ jsonrpc: "2.0", ...m }) + "\n");

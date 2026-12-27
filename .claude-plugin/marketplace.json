@@ -1,0 +1,15 @@
+{
+  "name": "teardown-mcp",
+  "description": "Tools for making Teardown mods with Claude.",
+  "owner": {
+    "name": "transsexualdoe",
+    "url": "https://github.com/transsexualdoe"
+  },
+  "plugins": [
+    {
+      "name": "teardown",
+      "source": "./plugin",
+      "description": "Edit Teardown mods: scenes, .vox references, info.txt and Lua scripts, with whole-mod validation."
+    }
+  ]
+}
