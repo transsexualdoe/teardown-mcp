@@ -1,3 +1,4 @@
+import { LINK_VERSION } from "../src/live-mod.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -72,7 +73,7 @@ export function fakeGame(c: Config, reply: (args: Record<string, string>) => obj
     next = id + 1;
     const tags = /tags="([^"]*)"/.exec(fs.readFileSync(path.join(dir, `cmd_${id}.xml`), "utf8"))![1]!.split(" ");
     const args = Object.fromEntries(tags.map((t) => [t.slice(0, t.indexOf("=")), decodeURIComponent(t.slice(t.indexOf("=") + 1))]));
-    const json = JSON.stringify({ link: 1, ...reply(args), token: args.token });
+    const json = JSON.stringify({ link: LINK_VERSION, ...reply(args), token: args.token });
     const value = json.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;");
     fs.writeFileSync(c.savegame, `<registry>\n<local-claude-live-link>\n<next value="${next}"/>\n<reply value='${value}'/>\n</local-claude-live-link>\n</registry>\n`);
   }, 10);

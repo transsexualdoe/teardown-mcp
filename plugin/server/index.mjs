@@ -1057,24 +1057,24 @@ var require_luaparse = __commonJS({
           return true;
         return false;
       }
-      function isKeyword(id) {
-        switch (id.length) {
+      function isKeyword(id2) {
+        switch (id2.length) {
           case 2:
-            return "do" === id || "if" === id || "in" === id || "or" === id;
+            return "do" === id2 || "if" === id2 || "in" === id2 || "or" === id2;
           case 3:
-            return "and" === id || "end" === id || "for" === id || "not" === id;
+            return "and" === id2 || "end" === id2 || "for" === id2 || "not" === id2;
           case 4:
-            if ("else" === id || "then" === id)
+            if ("else" === id2 || "then" === id2)
               return true;
             if (features.labels && !features.contextualGoto)
-              return "goto" === id;
+              return "goto" === id2;
             return false;
           case 5:
-            return "break" === id || "local" === id || "until" === id || "while" === id;
+            return "break" === id2 || "local" === id2 || "until" === id2 || "while" === id2;
           case 6:
-            return "elseif" === id || "repeat" === id || "return" === id;
+            return "elseif" === id2 || "repeat" === id2 || "return" === id2;
           case 8:
-            return "function" === id;
+            return "function" === id2;
         }
         return false;
       }
@@ -4537,15 +4537,15 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     const syms = normalized.symbolKeys;
     const doc = new Doc(["payload", "ctx"], { shape, inst, memo: memo3, syms });
     const parseStr = (k) => `shape[${k}]._zod.run({ value: input[${k}], issues: [] }, ctx)`;
-    const prefixStr = (id, k) => `
-          let ${id}_ab = false;
-          for (let i = 0; i < ${id}.issues.length; i++) {
-            const iss = ${id}.issues[i];
+    const prefixStr = (id2, k) => `
+          let ${id2}_ab = false;
+          for (let i = 0; i < ${id2}.issues.length; i++) {
+            const iss = ${id2}.issues[i];
             iss.path = iss.path ? [${k}, ...iss.path] : [${k}];
             payload.issues.push(iss);
-            if (iss.continue !== true) ${id}_ab = true;
+            if (iss.continue !== true) ${id2}_ab = true;
           }
-          if (${id}_ab && ctx && ctx.abortEarly) {
+          if (${id2}_ab && ctx && ctx.abortEarly) {
             payload.value = newResult;
             return payload;
           }`;
@@ -4559,34 +4559,34 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     for (const key of normalized.allKeys) {
       if (key === "__proto__")
         continue;
-      const id = ids[key];
+      const id2 = ids[key];
       const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : esc(key);
       const isPresent = `${k} in input`;
       const schema = shape[key];
       const optin = schema?._zod?.optin;
       const isOptionalIn = optin !== void 0;
       const isOptionalOut = schema?._zod?.optout === "optional";
-      doc.write(`const ${id} = ${parseStr(k)};`);
+      doc.write(`const ${id2} = ${parseStr(k)};`);
       if (isOptionalIn && isOptionalOut) {
-        const assign = optin === "optional" ? `${id}_present` : `${id}.value !== undefined || ${id}_present`;
+        const assign = optin === "optional" ? `${id2}_present` : `${id2}.value !== undefined || ${id2}_present`;
         doc.write(`
-        const ${id}_present = ${isPresent};
-        if (!${id}.issues.length || ${id}_present) {
-          if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (!${id2}.issues.length || ${id2}_present) {
+          if (${id2}.issues.length) {${prefixStr(id2, k)}
           }
 
           if (${assign}) {
-            newResult[${k}] = ${id}.value;
+            newResult[${k}] = ${id2}.value;
           }
         }
 
       `);
       } else if (!isOptionalIn) {
         doc.write(`
-        const ${id}_present = ${isPresent};
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
-        if (!${id}_present && !${id}.issues.length) {
+        if (!${id2}_present && !${id2}.issues.length) {
           payload.issues.push({
             code: "invalid_type",
             expected: "nonoptional",
@@ -4599,22 +4599,22 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
           }
         }
 
-        if (${id}_present) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}_present) {
+          newResult[${k}] = ${id2}.value;
         }
 
       `);
       } else {
         doc.write(`
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
       `);
         if (optin === "defaulted") {
-          doc.write(`newResult[${k}] = ${id}.value;`);
+          doc.write(`newResult[${k}] = ${id2}.value;`);
         } else {
           doc.write(`
-        if (${id}.value !== undefined || ${isPresent}) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}.value !== undefined || ${isPresent}) {
+          newResult[${k}] = ${id2}.value;
         }
       `);
         }
@@ -6596,26 +6596,26 @@ function extractDefs(ctx, schema) {
     return;
   const idToSchema = /* @__PURE__ */ new Map();
   for (const entry of ctx.seen.entries()) {
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
-      const existing = idToSchema.get(id);
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
+      const existing = idToSchema.get(id2);
       if (existing && existing !== entry[0]) {
-        throw new Error(`Duplicate schema id "${id}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
+        throw new Error(`Duplicate schema id "${id2}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
       }
-      idToSchema.set(id, entry[0]);
+      idToSchema.set(id2, entry[0]);
     }
   }
   const makeURI = (entry) => {
     const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
     if (ctx.external) {
       const externalId = ctx.external.registry.get(entry[0])?.id;
-      const uriGenerator = ctx.external.uri ?? ((id2) => id2);
+      const uriGenerator = ctx.external.uri ?? ((id3) => id3);
       if (externalId) {
         return { ref: uriGenerator(externalId) };
       }
-      const id = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
-      entry[1].defId = id;
-      return { defId: id, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id)}` };
+      const id2 = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
+      entry[1].defId = id2;
+      return { defId: id2, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id2)}` };
     }
     const uriPrefix = `#`;
     const defUriPrefix = `${uriPrefix}/${defsSegment}/`;
@@ -6663,8 +6663,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         continue;
       }
     }
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
       extractToDef(entry);
       continue;
     }
@@ -6897,10 +6897,10 @@ function finalize(ctx, schema) {
   } else {
   }
   if (ctx.external?.uri) {
-    const id = ctx.external.registry.get(schema)?.id;
-    if (!id)
+    const id2 = ctx.external.registry.get(schema)?.id;
+    if (!id2)
       throw new Error("Schema is missing an `id` property");
-    result.$id = ctx.external.uri(id);
+    result.$id = ctx.external.uri(id2);
   }
   assignProps(result, root.defId ? root.schema : root.def ?? root.schema);
   const rootMetaId = ctx.metadataRegistry.get(schema)?.id;
@@ -7506,7 +7506,7 @@ function stringifyKeyNames(bySchema, json, visited) {
   const values = json.enum ?? (json.const !== void 0 ? [json.const] : void 0);
   if (!numericType && !values?.some((v) => typeof v === "number"))
     return json;
-  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format: format2, id, ...rest } = json;
+  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format: format2, id: id2, ...rest } = json;
   if (rest.enum)
     rest.enum = rest.enum.map((v) => typeof v === "number" ? String(v) : v);
   else if (typeof rest.const === "number")
@@ -10379,12 +10379,12 @@ var isHex = new Uint8Array([
   1,
   1
 ]);
-function isValidHex(id, length) {
-  if (typeof id !== "string" || id.length !== length)
+function isValidHex(id2, length) {
+  if (typeof id2 !== "string" || id2.length !== length)
     return false;
   let r = 0;
-  for (let i = 0; i < id.length; i += 4) {
-    r += (isHex[id.charCodeAt(i)] | 0) + (isHex[id.charCodeAt(i + 1)] | 0) + (isHex[id.charCodeAt(i + 2)] | 0) + (isHex[id.charCodeAt(i + 3)] | 0);
+  for (let i = 0; i < id2.length; i += 4) {
+    r += (isHex[id2.charCodeAt(i)] | 0) + (isHex[id2.charCodeAt(i + 1)] | 0) + (isHex[id2.charCodeAt(i + 2)] | 0) + (isHex[id2.charCodeAt(i + 3)] | 0);
   }
   return r === length;
 }
@@ -11881,9 +11881,9 @@ function appendTextFallbackForNonObject(result) {
 }
 var MAX_LENGTH = 8192;
 function validationMessage(error2) {
-  const text2 = String(error2);
-  if (text2.length <= MAX_LENGTH) return text2;
-  return text2.slice(0, MAX_LENGTH).replace(/[\uD800-\uDBFF]$/, "") + "... (truncated)";
+  const text3 = String(error2);
+  if (text3.length <= MAX_LENGTH) return text3;
+  return text3.slice(0, MAX_LENGTH).replace(/[\uD800-\uDBFF]$/, "") + "... (truncated)";
 }
 function isNonObjectJsonSchemaRoot(json) {
   return json["type"] !== "object";
@@ -11902,8 +11902,8 @@ var REF_REWRITE_NAME_MAP_KEYS = /* @__PURE__ */ new Set([
   "dependentSchemas",
   "dependencies"
 ]);
-function establishesNewBase(id) {
-  return id !== void 0 && !(typeof id === "string" && id.startsWith("#"));
+function establishesNewBase(id2) {
+  return id2 !== void 0 && !(typeof id2 === "string" && id2.startsWith("#"));
 }
 function wrapOutputSchemaForLegacy(natural) {
   const $schema = typeof natural["$schema"] === "string" ? natural["$schema"] : void 0;
@@ -13580,13 +13580,13 @@ async function extensionsSettled(protocol) {
 function assertExtensionCapabilitiesUnowned(protocol, capabilities) {
   const state = states.get(protocol);
   if (state === void 0 || capabilities.extensions === void 0) return;
-  for (const id of Object.keys(capabilities.extensions)) if (state.owned.has(id) && state.writing !== id) throw new Error(`capabilities.extensions["${id}"] belongs to the installed "${id}" extension; set it from the extension with ctx.capability`);
+  for (const id2 of Object.keys(capabilities.extensions)) if (state.owned.has(id2) && state.writing !== id2) throw new Error(`capabilities.extensions["${id2}"] belongs to the installed "${id2}" extension; set it from the extension with ctx.capability`);
 }
-function writeExtensionCapability(protocol, id, settings, register) {
+function writeExtensionCapability(protocol, id2, settings, register) {
   const state = states.get(protocol);
-  if (state !== void 0) state.writing = id;
+  if (state !== void 0) state.writing = id2;
   try {
-    register({ extensions: { [id]: settings } });
+    register({ extensions: { [id2]: settings } });
   } finally {
     if (state !== void 0) state.writing = void 0;
   }
@@ -13599,7 +13599,7 @@ function assertWrappable(side, method) {
 function installExtensions(protocol, extensions, existing, register, contextFor2) {
   const ids = uniqueExtensionIds(extensions);
   for (const extension of extensions) if (typeof extension.setup !== "function") throw new TypeError(`Extension "${String(extension.id)}" has no setup`);
-  for (const id of ids) if (existing?.extensions !== void 0 && id in existing.extensions) throw new Error(`Extension "${id}" is also set in capabilities.extensions; drop that entry and set its settings from the extension with ctx.capability`);
+  for (const id2 of ids) if (existing?.extensions !== void 0 && id2 in existing.extensions) throw new Error(`Extension "${id2}" is also set in capabilities.extensions; drop that entry and set its settings from the extension with ctx.capability`);
   if (ids.size === 0) return;
   const state = {
     owned: ids,
@@ -13632,9 +13632,9 @@ function isThenable(value) {
 }
 function uniqueExtensionIds(extensions) {
   const ids = /* @__PURE__ */ new Set();
-  for (const { id } of extensions) {
-    if (ids.has(id)) throw new Error(`Extension "${id}" is listed more than once; pass each extension once`);
-    ids.add(id);
+  for (const { id: id2 } of extensions) {
+    if (ids.has(id2)) throw new Error(`Extension "${id2}" is listed more than once; pass each extension once`);
+    ids.add(id2);
   }
   return ids;
 }
@@ -16106,7 +16106,7 @@ function legacyAdvertisedCapabilities(server, capabilities) {
   const ids = modernOnly.get(server);
   if (ids === void 0 || capabilities.extensions === void 0) return capabilities;
   const { extensions, ...rest } = capabilities;
-  const kept = Object.fromEntries(Object.entries(extensions).filter(([id]) => !ids.has(id)));
+  const kept = Object.fromEntries(Object.entries(extensions).filter(([id2]) => !ids.has(id2)));
   return Object.keys(kept).length === 0 ? rest : {
     ...rest,
     extensions: kept
@@ -18061,9 +18061,9 @@ var require_resolve = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
     return count;
   }
-  function getFullPath(resolver, id = "", normalize) {
-    if (normalize !== false) id = normalizeId(id);
-    return _getFullPath(resolver, resolver.parse(id));
+  function getFullPath(resolver, id2 = "", normalize) {
+    if (normalize !== false) id2 = normalizeId(id2);
+    return _getFullPath(resolver, resolver.parse(id2));
   }
   exports.getFullPath = getFullPath;
   function _getFullPath(resolver, p) {
@@ -18071,13 +18071,13 @@ var require_resolve = /* @__PURE__ */ __commonJSMin(((exports) => {
   }
   exports._getFullPath = _getFullPath;
   const TRAILING_SLASH_HASH = /#\/?$/;
-  function normalizeId(id) {
-    return id ? id.replace(TRAILING_SLASH_HASH, "") : "";
+  function normalizeId(id2) {
+    return id2 ? id2.replace(TRAILING_SLASH_HASH, "") : "";
   }
   exports.normalizeId = normalizeId;
-  function resolveUrl(resolver, baseId, id) {
-    id = normalizeId(id);
-    return resolver.resolve(baseId, id);
+  function resolveUrl(resolver, baseId, id2) {
+    id2 = normalizeId(id2);
+    return resolver.resolve(baseId, id2);
   }
   exports.resolveUrl = resolveUrl;
   const ANCHOR = /^[a-z_][-a-z0-9._]*$/i;
@@ -18722,8 +18722,8 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     const refPath = (0, resolve_1._getFullPath)(this.opts.uriResolver, p);
     let baseId = (0, resolve_1.getFullPath)(this.opts.uriResolver, root.baseId, void 0);
     if (Object.keys(root.schema).length > 0 && refPath === baseId) return getJsonPointer.call(this, p, root);
-    const id = (0, resolve_1.normalizeId)(refPath);
-    const schOrRef = this.refs[id] || this.schemas[id];
+    const id2 = (0, resolve_1.normalizeId)(refPath);
+    const schOrRef = this.refs[id2] || this.schemas[id2];
     if (typeof schOrRef == "string") {
       const sch = resolveSchema.call(this, root, schOrRef);
       if (typeof (sch === null || sch === void 0 ? void 0 : sch.schema) !== "object") return;
@@ -18731,7 +18731,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
     if (typeof (schOrRef === null || schOrRef === void 0 ? void 0 : schOrRef.schema) !== "object") return;
     if (!schOrRef.validate) compileSchema.call(this, schOrRef);
-    if (id === (0, resolve_1.normalizeId)(ref)) {
+    if (id2 === (0, resolve_1.normalizeId)(ref)) {
       const { schema } = schOrRef;
       const { schemaId } = this.opts;
       const schId = schema[schemaId];
@@ -19991,13 +19991,13 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
         for (const sch of schema) this.addSchema(sch, void 0, _meta, _validateSchema);
         return this;
       }
-      let id;
+      let id2;
       if (typeof schema === "object") {
         const { schemaId } = this.opts;
-        id = schema[schemaId];
-        if (id !== void 0 && typeof id != "string") throw new Error(`schema ${schemaId} must be string`);
+        id2 = schema[schemaId];
+        if (id2 !== void 0 && typeof id2 != "string") throw new Error(`schema ${schemaId} must be string`);
       }
-      key = (0, resolve_1.normalizeId)(key || id);
+      key = (0, resolve_1.normalizeId)(key || id2);
       this._checkUnique(key);
       this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
       return this;
@@ -20062,11 +20062,11 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
         case "object": {
           const cacheKey = schemaKeyRef;
           this._cache.delete(cacheKey);
-          let id = schemaKeyRef[this.opts.schemaId];
-          if (id) {
-            id = (0, resolve_1.normalizeId)(id);
-            delete this.schemas[id];
-            delete this.refs[id];
+          let id2 = schemaKeyRef[this.opts.schemaId];
+          if (id2) {
+            id2 = (0, resolve_1.normalizeId)(id2);
+            delete this.schemas[id2];
+            delete this.refs[id2];
           }
           return this;
         }
@@ -20126,7 +20126,7 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
     errorsText(errors = this.errors, { separator = ", ", dataVar = "data" } = {}) {
       if (!errors || errors.length === 0) return "No errors";
-      return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text2, msg) => text2 + separator + msg);
+      return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text3, msg) => text3 + separator + msg);
     }
     $dataMetaSchema(metaSchema, keywordsJsonPointers) {
       const rules = this.RULES.all;
@@ -20158,14 +20158,14 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
       }
     }
     _addSchema(schema, meta2, baseId, validateSchema = this.opts.validateSchema, addSchema = this.opts.addUsedSchema) {
-      let id;
+      let id2;
       const { schemaId } = this.opts;
-      if (typeof schema == "object") id = schema[schemaId];
+      if (typeof schema == "object") id2 = schema[schemaId];
       else if (this.opts.jtd) throw new Error("schema must be object");
       else if (typeof schema != "boolean") throw new Error("schema must be object or boolean");
       let sch = this._cache.get(schema);
       if (sch !== void 0) return sch;
-      baseId = (0, resolve_1.normalizeId)(id || baseId);
+      baseId = (0, resolve_1.normalizeId)(id2 || baseId);
       const localRefs = resolve_1.getSchemaRefs.call(this, schema, baseId);
       sch = new compile_1.SchemaEnv({
         schema,
@@ -20182,8 +20182,8 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (validateSchema) this.validateSchema(schema, true);
       return sch;
     }
-    _checkUnique(id) {
-      if (this.schemas[id] || this.refs[id]) throw new Error(`schema with key or id "${id}" already exists`);
+    _checkUnique(id2) {
+      if (this.schemas[id2] || this.refs[id2]) throw new Error(`schema with key or id "${id2}" already exists`);
     }
     _compileSchemaEnv(sch) {
       if (sch.meta) this._compileMetaSchema(sch);
@@ -21736,7 +21736,7 @@ var require_discriminator = /* @__PURE__ */ __commonJSMin(((exports) => {
     schemaType: "object",
     error: {
       message: ({ params: { discrError, tagName } }) => discrError === types_1.DiscrError.Tag ? `tag "${tagName}" must be string` : `value of tag "${tagName}" must be in oneOf`,
-      params: ({ params: { discrError, tag, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag}}`
+      params: ({ params: { discrError, tag: tag2, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag2}}`
     },
     code(cxt) {
       const { gen, data, schema, parentSchema, it } = cxt;
@@ -21747,10 +21747,10 @@ var require_discriminator = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (schema.mapping) throw new Error("discriminator: mapping is not supported");
       if (!oneOf2) throw new Error("discriminator: requires oneOf keyword");
       const valid = gen.let("valid", false);
-      const tag = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
-      gen.if((0, codegen_1._)`typeof ${tag} == "string"`, () => validateMapping(), () => cxt.error(false, {
+      const tag2 = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
+      gen.if((0, codegen_1._)`typeof ${tag2} == "string"`, () => validateMapping(), () => cxt.error(false, {
         discrError: types_1.DiscrError.Tag,
-        tag,
+        tag: tag2,
         tagName
       }));
       cxt.ok(valid);
@@ -21758,13 +21758,13 @@ var require_discriminator = /* @__PURE__ */ __commonJSMin(((exports) => {
         const mapping = getMapping();
         gen.if(false);
         for (const tagValue in mapping) {
-          gen.elseIf((0, codegen_1._)`${tag} === ${tagValue}`);
+          gen.elseIf((0, codegen_1._)`${tag2} === ${tagValue}`);
           gen.assign(valid, applyTagSchema(mapping[tagValue]));
         }
         gen.else();
         cxt.error(false, {
           discrError: types_1.DiscrError.Mapping,
-          tag,
+          tag: tag2,
           tagName
         });
         gen.endIf();
@@ -23528,23 +23528,23 @@ function getCompleter(schema) {
 }
 function installServerExtensions(mcp, extensions) {
   const server = mcp.server;
-  installExtensions(server, extensions, server.getCapabilities(), (capabilities) => server.registerCapabilities(capabilities), (id, installed2) => contextFor(mcp, id, installed2));
+  installExtensions(server, extensions, server.getCapabilities(), (capabilities) => server.registerCapabilities(capabilities), (id2, installed2) => contextFor(mcp, id2, installed2));
 }
-function contextFor(mcp, id, installed2) {
+function contextFor(mcp, id2, installed2) {
   const server = mcp.server;
   return {
     mcp,
     capability(settings) {
-      writeExtensionCapability(server, id, settings, (capabilities) => server.registerCapabilities(capabilities));
+      writeExtensionCapability(server, id2, settings, (capabilities) => server.registerCapabilities(capabilities));
     },
     require(extensionId) {
-      requireExtension("server", installed2, id, extensionId);
+      requireExtension("server", installed2, id2, extensionId);
     },
     use(method, middleware) {
       useAsExtension(server, method, middleware);
     },
     setRequestHandler(name, schemas, handler) {
-      setExtensionRequestHandler(server, id, name, schemas, handler);
+      setExtensionRequestHandler(server, id2, name, schemas, handler);
     }
   };
 }
@@ -24184,7 +24184,7 @@ var Server = class extends Protocol {
       if (hasPreviousToolUse) {
         const toolUseIds = new Set(previousContent.filter((c) => c.type === "tool_use").map((c) => c.id));
         const toolResultIds = new Set(lastContent.filter((c) => c.type === "tool_result").map((c) => c.toolUseId));
-        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id) => toolResultIds.has(id))) throw new ProtocolError(ProtocolErrorCode.InvalidParams, "ids of tool_result blocks and tool_use blocks from previous message do not match");
+        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id2) => toolResultIds.has(id2))) throw new ProtocolError(ProtocolErrorCode.InvalidParams, "ids of tool_result blocks and tool_use blocks from previous message do not match");
       }
     }
     const hasTools = Boolean(params.tools || params.toolChoice);
@@ -25115,8 +25115,8 @@ var StdioListenRouter = class {
     if (serverInfo !== void 0) this._serverInfo = serverInfo;
   }
   /** Whether `id` is an active listen subscription on this connection. */
-  has(id) {
-    return this._subs.has(id);
+  has(id2) {
+    return this._subs.has(id2);
   }
   /**
   * Serve one inbound `subscriptions/listen` request: registers the
@@ -25160,8 +25160,8 @@ var StdioListenRouter = class {
   * `true` when a subscription was removed. After this call NOTHING further
   * is delivered for that subscription id (the post-cancel hardening).
   */
-  cancel(id) {
-    return this._subs.delete(id);
+  cancel(id2) {
+    return this._subs.delete(id2);
   }
   /**
   * Route an outbound notification through the active subscriptions.
@@ -25193,13 +25193,13 @@ var StdioListenRouter = class {
   */
   teardownAll() {
     const out = [];
-    for (const id of this._subs.keys()) out.push({
+    for (const id2 of this._subs.keys()) out.push({
       jsonrpc: "2.0",
-      id,
+      id: id2,
       result: {
         resultType: "complete",
         _meta: {
-          [SUBSCRIPTION_ID_META_KEY]: id,
+          [SUBSCRIPTION_ID_META_KEY]: id2,
           ...this._serverInfo !== void 0 && { [SERVER_INFO_META_KEY]: this._serverInfo }
         }
       }
@@ -25343,8 +25343,8 @@ var StdioConnectionChannel = class {
   }
   async send(message, options) {
     if (isJSONRPCResultResponse(message) || isJSONRPCErrorResponse(message)) {
-      const { id } = message;
-      if (id !== void 0) this._settle(id);
+      const { id: id2 } = message;
+      if (id2 !== void 0) this._settle(id2);
     }
     if (this._closed) return;
     if (this._outboundIntercept?.(message) === "handled") return;
@@ -25397,8 +25397,8 @@ var StdioConnectionChannel = class {
       this.onclose?.();
     }
   }
-  _settle(id) {
-    this._pendingRequests.delete(id);
+  _settle(id2) {
+    this._pendingRequests.delete(id2);
     if (this._pendingRequests.size === 0) this._releaseDrainWaiters();
   }
   _releaseDrainWaiters() {
@@ -25454,9 +25454,9 @@ function serveStdio(factory, options = {}) {
     } catch {
     }
   };
-  const writeErrorResponse = (id, code, message, data) => wire.send({
+  const writeErrorResponse = (id2, code, message, data) => wire.send({
     jsonrpc: "2.0",
-    id,
+    id: id2,
     error: {
       code,
       message,
@@ -25768,7 +25768,7 @@ function loadConfig(env = process.env) {
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
 // src/prompts.ts
-var user = (text2) => ({ messages: [{ role: "user", content: { type: "text", text: text2 } }] });
+var user = (text3) => ({ messages: [{ role: "user", content: { type: "text", text: text3 } }] });
 function registerPrompts(server) {
   server.registerPrompt(
     "new_mod",
@@ -25906,16 +25906,16 @@ function checkFolderName(name) {
   if (!name || name !== name.trim() || /[\\/:*?"<>|\x00-\x1f]/.test(name) || /^\.+$/.test(name) || name.endsWith(".") || RESERVED.test(name))
     throw new ToolError(`"${name}" is not a valid mod folder name.`);
 }
-function resolveMod(config3, id) {
-  const m = /^(builtin|workshop):(.*)$/.exec(id);
+function resolveMod(config3, id2) {
+  const m = /^(builtin|workshop):(.*)$/.exec(id2);
   const source = m?.[1] ?? "own";
-  const folder = m ? m[2] : id;
+  const folder = m ? m[2] : id2;
   checkFolderName(folder);
   const dir = sourceDir(config3, source);
   if (!dir) throw new ToolError(`The ${source === "builtin" ? "game install" : "Workshop folder"} was not found. Set ${source === "builtin" ? "TEARDOWN_GAME_DIR" : "TEARDOWN_WORKSHOP_DIR"}.`);
   const root = path2.join(dir, folder);
-  if (!fs2.statSync(root, { throwIfNoEntry: false })?.isDirectory()) throw new ToolError(`Mod "${id}" was not found. Use list_mods to see the available ids.`);
-  return { id, folder, root, source, writable: source === "own" };
+  if (!fs2.statSync(root, { throwIfNoEntry: false })?.isDirectory()) throw new ToolError(`Mod "${id2}" was not found. Use list_mods to see the available ids.`);
+  return { id: id2, folder, root, source, writable: source === "own" };
 }
 function listMods(config3, source) {
   const sources = source === "all" ? ["own", "builtin", "workshop"] : [source];
@@ -26007,21 +26007,21 @@ var FileStore = class {
     }
   }
   read(file) {
-    const text2 = this.peek(file);
-    this.seen.set(this.key(file), hash(Buffer.from(text2)));
-    return text2;
+    const text3 = this.peek(file);
+    this.seen.set(this.key(file), hash(Buffer.from(text3)));
+    return text3;
   }
   /** Read in order to edit. `mustHaveSeen` is for edits that only make sense against a copy already shown. */
   readForEdit(file, mustHaveSeen) {
     this.assertWritable(file);
-    const text2 = this.peek(file);
+    const text3 = this.peek(file);
     const seen = this.seen.get(this.key(file));
     if (seen === void 0 && mustHaveSeen) throw new ToolError(`Read ${file.rel} first, so the edit is based on its current content.`);
-    this.assertUnchanged(file, seen, Buffer.from(text2));
+    this.assertUnchanged(file, seen, Buffer.from(text3));
     if (seen === void 0) this.read(file);
-    return text2;
+    return text3;
   }
-  write(file, text2) {
+  write(file, text3) {
     this.assertWritable(file);
     const current = this.bytes(file);
     if (current) {
@@ -26029,17 +26029,17 @@ var FileStore = class {
       if (seen === void 0) throw new ToolError(`${file.rel} already exists. Read it before overwriting it.`);
       this.assertUnchanged(file, seen, current);
     }
-    return this.replace(file, current, Buffer.from(text2));
+    return this.replace(file, current, Buffer.from(text3));
   }
   listBackups(file) {
     const dir = this.backupDir(file);
     if (!fs3.existsSync(dir)) return [];
-    return fs3.readdirSync(dir).filter((n) => /^\d+-\d+\.bak$/.test(n)).map((id) => ({ id, created: new Date(Number(id.split("-")[0])).toISOString(), size: fs3.statSync(path3.join(dir, id)).size })).sort((a, b) => order(b.id) - order(a.id));
+    return fs3.readdirSync(dir).filter((n) => /^\d+-\d+\.bak$/.test(n)).map((id2) => ({ id: id2, created: new Date(Number(id2.split("-")[0])).toISOString(), size: fs3.statSync(path3.join(dir, id2)).size })).sort((a, b) => order(b.id) - order(a.id));
   }
-  restore(file, id) {
+  restore(file, id2) {
     this.assertWritable(file);
-    if (!this.listBackups(file).some((b) => b.id === id)) throw new ToolError(`No backup "${id}" for ${file.rel}. Use list_backups.`);
-    const bytes = fs3.readFileSync(path3.join(this.backupDir(file), id));
+    if (!this.listBackups(file).some((b) => b.id === id2)) throw new ToolError(`No backup "${id2}" for ${file.rel}. Use list_backups.`);
+    const bytes = fs3.readFileSync(path3.join(this.backupDir(file), id2));
     return this.replace(file, this.bytes(file), bytes);
   }
   assertWritable(file) {
@@ -26073,22 +26073,22 @@ var FileStore = class {
     const now = Date.now();
     let n = 0;
     while (fs3.existsSync(path3.join(dir, `${now}-${n}.bak`))) n++;
-    const id = `${now}-${n}.bak`;
-    fs3.writeFileSync(path3.join(dir, id), bytes);
+    const id2 = `${now}-${n}.bak`;
+    fs3.writeFileSync(path3.join(dir, id2), bytes);
     for (const old of this.listBackups(file).slice(this.config.maxBackups)) fs3.rmSync(path3.join(dir, old.id), { force: true });
-    return id;
+    return id2;
   }
 };
-function order(id) {
-  const [ms, n] = id.replace(".bak", "").split("-").map(Number);
+function order(id2) {
+  const [ms, n] = id2.replace(".bak", "").split("-").map(Number);
   return ms * 1e3 + n;
 }
 function hash(b) {
   return crypto2.createHash("sha256").update(b).digest("hex");
 }
-function matchEol(text2, existing) {
+function matchEol(text3, existing) {
   const eol = existing?.includes("\r\n") ? "\r\n" : "\n";
-  return text2.replace(/\r\n|\n/g, eol);
+  return text3.replace(/\r\n|\n/g, eol);
 }
 
 // src/xml.ts
@@ -26102,8 +26102,8 @@ var XmlError = class extends ToolError {
   column;
 };
 var XmlElement = class _XmlElement {
-  constructor(tag) {
-    this.tag = tag;
+  constructor(tag2) {
+    this.tag = tag2;
   }
   tag;
   parent = null;
@@ -26168,9 +26168,9 @@ function parseXml(src) {
     if (src[pos] !== "<") {
       const next = src.indexOf("<", pos);
       pos = next < 0 ? src.length : next;
-      const text2 = src.slice(start, pos);
-      if (!current && text2.trim()) fail("Text outside the root element.", start + text2.search(/\S/));
-      add({ type: "text", text: text2 });
+      const text3 = src.slice(start, pos);
+      if (!current && text3.trim()) fail("Text outside the root element.", start + text3.search(/\S/));
+      add({ type: "text", text: text3 });
     } else if (src.startsWith("<!--", pos)) add({ type: "other", text: until("-->", "Comment") });
     else if (src.startsWith("<![CDATA[", pos)) {
       if (!current) fail("CDATA outside the root element.");
@@ -26179,27 +26179,27 @@ function parseXml(src) {
     else if (src.startsWith("<!", pos)) add({ type: "other", text: until(">", "Declaration") });
     else if (src.startsWith("</", pos)) {
       pos += 2;
-      const tag = match(NAME);
+      const tag2 = match(NAME);
       match(SPACE);
-      if (src[pos] !== ">") fail(`Closing tag </${tag}> is malformed.`, start);
+      if (src[pos] !== ">") fail(`Closing tag </${tag2}> is malformed.`, start);
       pos++;
-      if (!current) fail(`</${tag}> closes nothing.`, start);
+      if (!current) fail(`</${tag2}> closes nothing.`, start);
       const el = current;
-      if (el.tag !== tag) fail(`</${tag}> does not match <${el.tag}> opened on line ${el.line}.`, start);
+      if (el.tag !== tag2) fail(`</${tag2}> does not match <${el.tag}> opened on line ${el.line}.`, start);
       el.close = src.slice(start, pos);
       current = el.parent;
       depth--;
     } else {
       pos++;
-      const tag = match(NAME);
-      if (!tag) fail('A "<" here does not start a tag. Write &lt; for a literal one.', start);
+      const tag2 = match(NAME);
+      if (!tag2) fail('A "<" here does not start a tag. Write &lt; for a literal one.', start);
       if (!current && root) fail("More than one root element.", start);
-      const el = new XmlElement(tag);
+      const el = new XmlElement(tag2);
       el.line = lineAt(start);
       for (; ; ) {
         const pre = match(SPACE);
         const c = src[pos];
-        if (c === void 0) fail(`<${tag}> is never closed.`, start);
+        if (c === void 0) fail(`<${tag2}> is never closed.`, start);
         if (c === ">" || src.startsWith("/>", pos)) {
           el.tail = pre;
           el.selfClosing = c === "/";
@@ -26208,20 +26208,20 @@ function parseXml(src) {
         }
         const at2 = pos;
         const name = match(NAME);
-        if (!name) fail(`Unexpected "${c}" in <${tag}>.`);
-        if (!pre) fail(`Missing space before "${name}" in <${tag}>.`, at2);
-        if (el.attrs.some((a) => a.name === name)) fail(`"${name}" is set twice in <${tag}>.`, at2);
+        if (!name) fail(`Unexpected "${c}" in <${tag2}>.`);
+        if (!pre) fail(`Missing space before "${name}" in <${tag2}>.`, at2);
+        if (el.attrs.some((a) => a.name === name)) fail(`"${name}" is set twice in <${tag2}>.`, at2);
         const eqStart = pos;
         match(SPACE);
-        if (src[pos] !== "=") fail(`"${name}" in <${tag}> has no value.`, at2);
+        if (src[pos] !== "=") fail(`"${name}" in <${tag2}> has no value.`, at2);
         pos++;
         match(SPACE);
         const eq = src.slice(eqStart, pos);
         const quote = src[pos] ?? "";
-        if (quote !== '"' && quote !== "'") fail(`The value of "${name}" in <${tag}> must be in quotes.`);
+        if (quote !== '"' && quote !== "'") fail(`The value of "${name}" in <${tag2}> must be in quotes.`);
         pos++;
         const end = src.indexOf(quote, pos);
-        if (end < 0) fail(`The value of "${name}" in <${tag}> is missing its closing quote.`, at2);
+        if (end < 0) fail(`The value of "${name}" in <${tag2}> is missing its closing quote.`, at2);
         const raw = src.slice(pos, end);
         if (raw.includes("<")) fail(`"<" is not allowed in the value of "${name}". A quote may be missing, or write &lt;.`, pos + raw.indexOf("<"));
         pos = end + 1;
@@ -26379,9 +26379,9 @@ var READ = { readOnlyHint: true, openWorldHint: false };
 var EDIT = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
 var REPLACE = { readOnlyHint: false, destructiveHint: true, openWorldHint: false };
 var Document = class {
-  constructor(header, text2) {
+  constructor(header, text3) {
     this.header = header;
-    this.text = text2;
+    this.text = text3;
   }
   header;
   text;
@@ -26394,7 +26394,7 @@ function defineTool(server, name, config3, run) {
       try {
         const result = await run(args);
         const blocks = result instanceof Document ? [JSON.stringify(result.header), result.text] : [JSON.stringify(result, null, 1)];
-        return { content: blocks.map((text2) => ({ type: "text", text: text2 })) };
+        return { content: blocks.map((text3) => ({ type: "text", text: text3 })) };
       } catch (e) {
         if (!(e instanceof ToolError)) console.error(`[teardown-mcp] ${name} failed:`, e);
         return { isError: true, content: [{ type: "text", text: e instanceof ToolError ? e.message : `${name} failed: ${errorMessage(e)}` }] };
@@ -26424,18 +26424,18 @@ function editScene(ctx, a, usesPath, edit) {
   const file = openScene(ctx, a.mod, a.file);
   const doc = parseXml(ctx.store.readForEdit(file, usesPath));
   const result = edit(doc);
-  const text2 = serialize(doc);
-  parseXml(text2);
-  return { file: file.rel, ...result, ...ctx.store.write(file, text2) };
+  const text3 = serialize(doc);
+  parseXml(text3);
+  return { file: file.rel, ...result, ...ctx.store.write(file, text3) };
 }
-function overwrite(ctx, file, text2) {
+function overwrite(ctx, file, text3) {
   const old = ctx.store.exists(file) ? ctx.store.peek(file) : null;
   const bom = old?.startsWith("\uFEFF") ? "\uFEFF" : "";
-  return { created: old === null, ...ctx.store.write(file, bom + matchEol(text2.replace(/^\ufeff/, ""), old)) };
+  return { created: old === null, ...ctx.store.write(file, bom + matchEol(text3.replace(/^\ufeff/, ""), old)) };
 }
 var MAX_CHARS = 1e5;
-function page(file, text2, start, count) {
-  const lines = text2.replace(/^\ufeff/, "").split(/\r?\n/);
+function page(file, text3, start, count) {
+  const lines = text3.replace(/^\ufeff/, "").split(/\r?\n/);
   const out = [];
   let chars = 0;
   for (let i = start - 1; i < lines.length && out.length < count; i++) {
@@ -26453,10 +26453,10 @@ var pageArgs = {
 
 // src/info.ts
 var LINE = /^(\s*)([A-Za-z_]\w*)([ \t]*=[ \t]*)(.*?)([ \t]*)$/;
-function parseInfo(text2) {
+function parseInfo(text3) {
   const values = {};
   const unknownLines = [];
-  text2.replace(/^\ufeff/, "").split(/\r?\n/).forEach((line, i) => {
+  text3.replace(/^\ufeff/, "").split(/\r?\n/).forEach((line, i) => {
     if (!line.trim() || line.trimStart().startsWith("#")) return;
     const m = LINE.exec(line);
     if (m) values[m[2]] = m[4];
@@ -26464,13 +26464,13 @@ function parseInfo(text2) {
   });
   return { values, unknownLines };
 }
-function updateInfo(text2, changes) {
+function updateInfo(text3, changes) {
   for (const [k, v] of Object.entries(changes)) {
     if (!/^[A-Za-z_]\w*$/.test(k)) throw new ToolError(`"${k}" is not a valid info.txt key.`);
     if (v !== null && /[\r\n\0]/.test(v)) throw new ToolError(`The value of "${k}" must be a single line.`);
   }
-  const bom = text2.startsWith("\uFEFF") ? "\uFEFF" : "";
-  const body = text2.slice(bom.length);
+  const bom = text3.startsWith("\uFEFF") ? "\uFEFF" : "";
+  const body = text3.slice(bom.length);
   const eol = body.includes("\r\n") ? "\r\n" : "\n";
   const lines = body.split(/\r?\n/);
   const pending = new Map(Object.entries(changes));
@@ -26590,20 +26590,20 @@ function readVox(buf) {
   let voxelCount = 0;
   const end = r.pos + childBytes;
   while (r.pos < end) {
-    const id = r.str(4);
+    const id2 = r.str(4);
     const content = r.count();
     const children = r.int();
     const next = r.pos + content + children;
     if (children < 0 || next > end) throw new ToolError("The .vox file is damaged or cut short.");
     const c = new Reader(buf, r.pos, r.pos + content);
-    if (id === "SIZE") sizes.push([c.int(), c.int(), c.int()]);
-    else if (id === "XYZI") voxelCount += c.int();
-    else if (id === "nTRN") {
+    if (id2 === "SIZE") sizes.push([c.int(), c.int(), c.int()]);
+    else if (id2 === "XYZI") voxelCount += c.int();
+    else if (id2 === "nTRN") {
       c.int();
       const name = c.dict().get("_name");
       const child = c.int();
       if (name) names.push({ name, child });
-    } else if (id === "nSHP") {
+    } else if (id2 === "nSHP") {
       const node2 = c.int();
       c.dict();
       if (c.count() > 0) shapes.set(node2, c.int());
@@ -26700,8 +26700,8 @@ function sceneReferences(doc, file) {
     }))
   );
 }
-function parseSpawn(text2) {
-  return text2.replace(/^\ufeff/, "").split(/\r?\n/).flatMap((l, i) => {
+function parseSpawn(text3) {
+  return text3.replace(/^\ufeff/, "").split(/\r?\n/).flatMap((l, i) => {
     if (!l.trim() || l.trim().startsWith("#")) return [];
     const at2 = l.indexOf(":");
     return [{ line: i + 1, path: at2 > 0 ? l.slice(0, at2).trim() : null }];
@@ -26787,7 +26787,7 @@ function replaceAssetReference(config3, store, mod, from, to, o) {
   for (const { rel } of walkMod(mod)) {
     if (!rel.endsWith(".xml") && !rel.endsWith(".lua") && rel !== "spawn.txt") continue;
     const file = resolveInMod(mod, rel);
-    let text2 = readText(mod, rel);
+    let text3 = readText(mod, rel);
     let replacements = 0;
     const check = (next, element) => {
       replacements++;
@@ -26797,7 +26797,7 @@ function replaceAssetReference(config3, store, mod, from, to, o) {
     if (rel.endsWith(".xml")) {
       let doc;
       try {
-        doc = parseXml(text2);
+        doc = parseXml(text3);
       } catch {
         continue;
       }
@@ -26806,21 +26806,21 @@ function replaceAssetReference(config3, store, mod, from, to, o) {
           const next = swap(value);
           if (next !== null) setAttr(el, attribute, check(next, el.tag));
         }
-      if (replacements) text2 = serialize(doc);
+      if (replacements) text3 = serialize(doc);
     } else if (rel === "spawn.txt") {
-      text2 = text2.replace(/^([ \t]*)([^#:\r\n][^:\r\n]*?)([ \t]*:)/gm, (all, a, p, b) => {
+      text3 = text3.replace(/^([ \t]*)([^#:\r\n][^:\r\n]*?)([ \t]*:)/gm, (all, a, p, b) => {
         const next = swap(p.startsWith("MOD/") ? p : `MOD/${p}`);
         if (next === null) return all;
         check(next);
         return a + (p.startsWith("MOD/") ? next : next.replace(/^MOD\//, "")) + b;
       });
     } else {
-      text2 = text2.replace(/(["'])((?:MOD|LEVEL|BUILT-IN)\/[^"'\r\n]*)\1/g, (all, q, p) => {
+      text3 = text3.replace(/(["'])((?:MOD|LEVEL|BUILT-IN)\/[^"'\r\n]*)\1/g, (all, q, p) => {
         const next = swap(p);
         return next === null ? all : q + (folder && !ASSET_PATH.test(next) ? (replacements++, next) : check(next)) + q;
       });
     }
-    if (replacements) edits.push({ file, text: text2, replacements });
+    if (replacements) edits.push({ file, text: text3, replacements });
   }
   const total = edits.reduce((n, e) => n + e.replacements, 0);
   if (!total) throw new ToolError(`No reference to "${from}" was found in "${mod.id}".`);
@@ -26842,14 +26842,14 @@ function summarize(el) {
     const v = getAttr(el, k);
     if (v) s[k] = v;
   }
-  const id = getAttr(el, "id_");
-  if (id) s.id = id;
+  const id2 = getAttr(el, "id_");
+  if (id2) s.id = id2;
   const n = el.elements.length;
   if (n) s.children = n;
   return s;
 }
-function hasTag(el, tag) {
-  return (getAttr(el, "tags") ?? "").split(/\s+/).some((t) => t === tag || t.split("=")[0] === tag);
+function hasTag(el, tag2) {
+  return (getAttr(el, "tags") ?? "").split(/\s+/).some((t) => t === tag2 || t.split("=")[0] === tag2);
 }
 function select(doc, sel) {
   const given = ["path", "id", "name", "tag"].filter((k) => sel[k]);
@@ -27069,8 +27069,8 @@ function validateMod(config3, mod, only) {
     if (!["main.lua", "main.xml", "spawn.txt", "options.lua", "gamemodes.txt"].some(has)) add("warning", "nothing_to_run", ".", "There is no main.lua, main.xml or spawn.txt, so the mod does nothing.");
   }
   if (!only && has("info.txt")) {
-    const text2 = read("info.txt");
-    const { values, unknownLines } = parseInfo(text2);
+    const text3 = read("info.txt");
+    const { values, unknownLines } = parseInfo(text3);
     const filled = (k) => !!(values[k] || values[`en_${k}`]);
     if (!filled("name")) add("error", "info_missing_name", "info.txt", "There is no name.");
     for (const k of ["author", "description"]) if (!filled(k)) add("warning", "info_missing_field", "info.txt", `There is no ${k}.`);
@@ -27210,7 +27210,7 @@ function registerModTools(server, ctx) {
     }
     const mod = resolveMod(config3, name);
     const files2 = { "info.txt": info, ...type === "content" ? { "main.xml": MAIN_XML } : { "main.lua": MAIN_LUA } };
-    for (const [rel, text2] of Object.entries(files2)) store.write(resolveInMod(mod, rel), text2);
+    for (const [rel, text3] of Object.entries(files2)) store.write(resolveInMod(mod, rel), text3);
     return { mod: mod.id, folder: root, files: Object.keys(files2) };
   });
   defineTool(server, "scan_mod", {
@@ -27263,8 +27263,8 @@ function registerModTools(server, ctx) {
     if (!Object.keys(a.set).length && !a.unset.length) throw new ToolError("Nothing to do: give set, unset or both.");
     const file = resolveInMod(resolveMod(config3, a.mod), "info.txt");
     const old = store.exists(file) ? store.readForEdit(file, false) : "";
-    const text2 = updateInfo(old, { ...a.set, ...Object.fromEntries(a.unset.map((k) => [k, null])) });
-    return { ...store.write(file, text2), ...parseInfo(text2) };
+    const text3 = updateInfo(old, { ...a.set, ...Object.fromEntries(a.unset.map((k) => [k, null])) });
+    return { ...store.write(file, text3), ...parseInfo(text3) };
   });
   const fileArg = string2().describe("File relative to the mod folder.");
   defineTool(server, "list_backups", {
@@ -27284,10 +27284,10 @@ function registerModTools(server, ctx) {
 // src/resources.ts
 var enc = (p) => p.split("/").map(encodeURIComponent).join("/");
 function entityReference() {
-  const parts = Object.entries(ENTITIES).map(([tag, s]) => {
+  const parts = Object.entries(ENTITIES).map(([tag2, s]) => {
     const attrs = Object.entries(s.attrs).map(([k, t]) => `- \`${k}\`: ${describeType(t)}${s.required?.includes(k) ? " (required)" : ""}`);
     if (s.open) attrs.push(`- also names matching \`${s.open.source}\``);
-    return `## ${tag}
+    return `## ${tag2}
 ${s.about}
 ${attrs.join("\n")}`;
   });
@@ -27302,11 +27302,11 @@ ${parts.join("\n\n")}
 }
 function registerResources(server, ctx) {
   const { config: config3, store } = ctx;
-  const text2 = (uri, mimeType, body) => ({ contents: [{ uri: uri.href, mimeType, text: body }] });
+  const text3 = (uri, mimeType, body) => ({ contents: [{ uri: uri.href, mimeType, text: body }] });
   const mods = () => listMods(config3, "own");
-  const complete = { mod: (v) => mods().map((m) => m.id).filter((id) => id.toLowerCase().startsWith(v.toLowerCase())) };
-  server.registerResource("mods", "teardown://mods", { title: "Your mods", description: "Mods in your Teardown mods folder.", mimeType: "application/json" }, (uri) => text2(uri, "application/json", JSON.stringify(mods().map((m) => ({ id: m.id, type: modType(m), info: modInfo(m) })), null, 1)));
-  server.registerResource("entity-reference", "teardown://reference/entities", { title: "Scene entity reference", description: "Entity types and their attributes.", mimeType: "text/markdown" }, (uri) => text2(uri, "text/markdown", entityReference()));
+  const complete = { mod: (v) => mods().map((m) => m.id).filter((id2) => id2.toLowerCase().startsWith(v.toLowerCase())) };
+  server.registerResource("mods", "teardown://mods", { title: "Your mods", description: "Mods in your Teardown mods folder.", mimeType: "application/json" }, (uri) => text3(uri, "application/json", JSON.stringify(mods().map((m) => ({ id: m.id, type: modType(m), info: modInfo(m) })), null, 1)));
+  server.registerResource("entity-reference", "teardown://reference/entities", { title: "Scene entity reference", description: "Entity types and their attributes.", mimeType: "text/markdown" }, (uri) => text3(uri, "text/markdown", entityReference()));
   const perMod = (name, kind, title, mimeType, ext) => server.registerResource(
     name,
     new ResourceTemplate(`teardown://mods/{mod}/${kind}/{+file}`, {
@@ -27320,7 +27320,7 @@ function registerResources(server, ctx) {
     { title, mimeType },
     (uri) => {
       const [mod, , ...file] = segments(uri);
-      return text2(uri, mimeType, store.read(resolveInMod(resolveMod(config3, mod), file.join("/"), [ext])));
+      return text3(uri, mimeType, store.read(resolveInMod(resolveMod(config3, mod), file.join("/"), [ext])));
     }
   );
   server.registerResource(
@@ -27330,7 +27330,7 @@ function registerResources(server, ctx) {
       complete
     }),
     { title: "Mod info.txt", mimeType: "text/plain" },
-    (uri) => text2(uri, "text/plain", store.read(resolveInMod(resolveMod(config3, segments(uri)[0]), "info.txt")))
+    (uri) => text3(uri, "text/plain", store.read(resolveInMod(resolveMod(config3, segments(uri)[0]), "info.txt")))
   );
   perMod("scene", "scene", "Scene or prefab XML", "application/xml", ".xml");
   perMod("script", "script", "Lua script", "text/x-lua", ".lua");
@@ -27398,12 +27398,410 @@ function registerAssetTools(server, ctx) {
   });
 }
 
+// src/live-player-lua.ts
+var PLAYER_LUA = String.raw`
+-- Settings are applied on every tick, because the game forgets some of them after one frame.
+local settings = {}
+-- The walk or drive in progress, or the last one.
+local activity
+
+local function idOf(h)
+	return session .. ":" .. h
+end
+
+local function dead()
+	return GetPlayerHealth(0) <= 0
+end
+
+local function num(a)
+	return a and tonumber(a) or nil
+end
+
+-- Yaw and pitch in degrees of a transform's forward direction.
+local function heading(t)
+	local f = TransformToParentVec(t, Vec(0, 0, -1))
+	return math.deg(math.atan2(-f[1], -f[3])), math.deg(math.asin(math.max(-1, math.min(1, f[2]))))
+end
+
+local function place(pos, yaw, pitch)
+	local t = GetPlayerTransform(0)
+	if yaw or pitch then
+		local y = heading(t)
+		local _, p = heading(GetPlayerEyeTransform(0))
+		SetPlayerTransformWithPitch(Transform(pos or t.pos, QuatEuler(pitch or p, yaw or y, 0)), 0)
+	elseif pos then
+		SetPlayerTransform(Transform(pos, t.rot), 0)
+	end
+end
+
+local function flat(v)
+	return Vec(v[1], 0, v[3])
+end
+
+local function distanceTo(p)
+	return VecLength(VecSub(p, GetPlayerTransform(0).pos))
+end
+
+local function boundsOf(h)
+	local kind = GetEntityType(h)
+	if kind == "vehicle" then return GetBodyBounds(GetVehicleBody(h)) end
+	if kind == "body" then return GetBodyBounds(h) end
+	return GetShapeBounds(h)
+end
+
+local function centerOf(h)
+	local lo, hi = boundsOf(h)
+	return VecLerp(lo, hi, 0.5)
+end
+
+local function nearest(list, where)
+	local best, bestDist
+	for i = 1, #list do
+		local d = distanceTo(where(list[i]))
+		if not best or d < bestDist then best, bestDist = list[i], d end
+	end
+	return best
+end
+
+local function vehicleOf(h)
+	local kind = GetEntityType(h)
+	if kind == "vehicle" then return h end
+	if kind == "shape" then h = GetShapeBody(h) end
+	return GetBodyVehicle(h)
+end
+
+-- The nearest marker, or else the nearest object, that an id or tag names.
+local function findPlace(a)
+	if a.id then
+		local list, err = targets(a)
+		return list and list[1], err
+	end
+	local marks = FindLocations(a.tag, true)
+	if #marks > 0 then return nearest(marks, function(h) return GetLocationTransform(h).pos end) end
+	local things = collect(FindShapes(a.tag, true), FindBodies(a.tag, true))
+	local vehicles = FindVehicles(a.tag, true)
+	for i = 1, #vehicles do things[#things + 1] = vehicles[i] end
+	if #things == 0 then return nil, "Nothing in the running level has the tag '" .. a.tag .. "'." end
+	return nearest(things, centerOf)
+end
+
+local function pointOf(h)
+	if GetEntityType(h) == "location" then return GetLocationTransform(h).pos end
+	return centerOf(h)
+end
+
+-- The point an action is aimed at: a position, an object, or the surface under the crosshair.
+local function aimPoint(a)
+	if a.pos then return parseVec(a.pos) end
+	if a.id or a.tag then
+		local h, err = findPlace(a)
+		return h and pointOf(h), err
+	end
+	local p = lookRay()
+	if not p then return nil, "The player is not looking at a surface. Give a position." end
+	return p
+end
+
+local function describeActivity()
+	if not activity then return nil end
+	return obj({ kind = activity.kind, state = activity.state, seconds_left = math.max(0, activity.left) })
+end
+
+local function playerState()
+	local v = GetPlayerVehicle(0)
+	return {
+		pos = vec(GetPlayerTransform(0).pos),
+		health = GetPlayerHealth(0),
+		alive = not dead(),
+		tool = GetPlayerTool(0),
+		vehicle = v ~= 0 and idOf(v) or nil,
+		activity = describeActivity(),
+	}
+end
+
+local function finish(state)
+	if activity and activity.state == "running" then
+		activity.state = state
+		if activity.kind == "walk" then SetPlayerVelocity(Vec(0, GetPlayerVelocity(0)[2], 0), 0) end
+	end
+end
+
+function ops.player()
+	local r = playerState()
+	local t = GetPlayerTransform(0)
+	r.yaw = heading(t)
+	local _, pitch = heading(GetPlayerEyeTransform(0))
+	r.pitch = pitch
+	r.velocity = vec(GetPlayerVelocity(0))
+	r.grounded = IsPlayerGrounded(0)
+	r.settings = obj({ god_mode = settings.god or false, fly = settings.fly or false, walking_speed = settings.speed, time_scale = settings.time })
+	local ids = ListKeys("game.tool")
+	table.sort(ids)
+	r.tools = {}
+	for i = 1, #ids do
+		local ammo = GetToolAmmo(ids[i], 0)
+		-- The game uses 9999 for tools that do not run out.
+		r.tools[i] = obj({ id = ids[i], ammo = ammo < 9999 and ammo or nil, locked = not IsToolEnabled(ids[i], 0) or nil })
+	end
+	local point, shape = lookRay()
+	if point and shape ~= 0 then
+		r.looking_at = describe(targetOf(shape))
+		r.looking_at.distance = VecLength(VecSub(point, GetPlayerEyeTransform(0).pos))
+		r.looking_at.point = vec(point)
+	end
+	local cars = {}
+	local found = FindVehicles("", true)
+	for i = 1, #found do
+		local pos = GetVehicleTransform(found[i]).pos
+		cars[i] = obj({ id = idOf(found[i]), tags = ListTags(found[i]), pos = vec(pos), distance = distanceTo(pos), health = GetVehicleHealth(found[i]) })
+	end
+	table.sort(cars, function(x, y) return x.distance < y.distance end)
+	r.vehicles = {}
+	for i = 1, math.min(5, #cars) do r.vehicles[i] = cars[i] end
+	return r
+end
+
+function ops.teleport(a)
+	if dead() then return nil, "The player is dead. Respawn first." end
+	local from = GetPlayerTransform(0).pos
+	local yaw, pitch = num(a.yaw), num(a.pitch)
+	local pos = parseVec(a.pos)
+	if a.by then
+		pos = VecAdd(from, parseVec(a.by))
+	elseif a.id or a.tag then
+		local h, err = findPlace(a)
+		if not h then return nil, err end
+		if GetEntityType(h) == "location" then
+			local t = GetLocationTransform(h)
+			pos = t.pos
+			yaw = yaw or (heading(t))
+		else
+			local _, hi = boundsOf(h)
+			pos = centerOf(h)
+			pos[2] = hi[2] + 0.1
+		end
+	elseif a.look then
+		local point, _, normal = lookRay()
+		if not point then return nil, "The player is not looking at a surface. Give a position." end
+		-- The position is at the feet: stand on floors, keep clear of walls, fit under ceilings.
+		pos = VecAdd(point, VecScale(normal, normal[2] > 0.5 and 0.1 or 0.5))
+		if normal[2] < -0.5 then pos[2] = point[2] - 2 end
+	end
+	pos = pos or from
+	finish("stopped")
+	local function go(left)
+		place(pos, yaw, pitch)
+		return { from = vec(from), pos = vec(pos), left_vehicle = left }
+	end
+	if GetPlayerVehicle(0) == 0 then return go() end
+	SetPlayerVehicle(0, 0)
+	return function()
+		if GetPlayerVehicle(0) == 0 then return go(true) end
+	end, "The player could not leave the vehicle."
+end
+
+function ops.set(a)
+	if a.tool and a.tool ~= "none" and not HasKey("game.tool." .. a.tool) then
+		local ids = ListKeys("game.tool")
+		table.sort(ids)
+		return nil, "There is no tool '" .. a.tool .. "'. Tools: " .. table.concat(ids, ", ") .. "."
+	end
+	if dead() and (a.health or a.tool or a.look_at) then return nil, "The player is dead. Respawn first." end
+	if a.look_at and GetPlayerVehicle(0) ~= 0 then return nil, "The player cannot be turned while in a vehicle." end
+	if a.god then
+		settings.god = a.god == "1" or nil
+		SetPlayerParam("godMode", a.god == "1", 0)
+	end
+	if a.fly then
+		settings.fly = a.fly == "1" or nil
+		SetPlayerParam("flyMode", a.fly == "1", 0)
+	end
+	if a.speed then settings.speed = tonumber(a.speed) > 0 and tonumber(a.speed) or nil end
+	if a.time then settings.time = tonumber(a.time) ~= 1 and tonumber(a.time) or nil end
+	if a.health then SetPlayerHealth(tonumber(a.health), 0) end
+	local tool = a.tool or GetPlayerTool(0)
+	if a.tool and tool ~= "none" then SetToolEnabled(tool, true, 0) end
+	if a.ammo then SetToolAmmo(tool, tonumber(a.ammo), 0) end
+	if a.tool then SetPlayerTool(tool, 0) end
+	if a.look_at then
+		local d = VecSub(parseVec(a.look_at), GetPlayerEyeTransform(0).pos)
+		place(nil, math.deg(math.atan2(-d[1], -d[3])), math.deg(math.atan2(d[2], VecLength(flat(d)))))
+	end
+	return playerState, "The game did not apply the settings."
+end
+
+local acts = {}
+
+function acts.kill()
+	settings.god = nil
+	SetPlayerParam("godMode", false, 0)
+	SetPlayerHealth(0, 0)
+	return function() return dead() and playerState() or nil end, "The player is still alive. The level or another mod may protect them."
+end
+
+function acts.respawn()
+	finish("stopped")
+	RespawnPlayer(0)
+	return function() return not dead() and playerState() or nil end, "The player did not respawn. The level may not allow it."
+end
+
+function acts.jump()
+	if not IsPlayerGrounded(0) then return nil, "The player is not standing on the ground." end
+	local v = GetPlayerVelocity(0)
+	SetPlayerVelocity(Vec(v[1], 5, v[3]), 0)
+	return playerState()
+end
+
+function acts.shoot(a, size)
+	local eye = GetPlayerEyeTransform(0)
+	local dir = TransformToParentVec(eye, Vec(0, 0, -1))
+	if a.pos or a.id or a.tag then
+		local p, err = aimPoint(a)
+		if not p then return nil, err end
+		dir = VecNormalize(VecSub(p, eye.pos))
+	end
+	-- Half a metre ahead, so the shot does not start inside the player.
+	Shoot(VecAdd(eye.pos, VecScale(dir, 0.5)), dir, a.kind, size)
+	return playerState()
+end
+
+-- Actions on one point in the world.
+local function atPoint(effect)
+	return function(a, size)
+		local p, err = aimPoint(a)
+		if not p then return nil, err end
+		local r = playerState()
+		r.at = vec(p)
+		r.voxels = effect(p, size)
+		return r
+	end
+end
+
+acts.explode = atPoint(function(p, size) Explosion(p, size) end)
+acts.burn = atPoint(function(p) SpawnFire(p) end)
+acts["break"] = atPoint(function(p, size) return MakeHole(p, size, size, size) end)
+acts.paint = atPoint(function(p, size) Paint(p, size, "spraycan") end)
+acts.extinguish = atPoint(function(p, size)
+	local r = Vec(size, size, size)
+	RemoveAabbFires(VecSub(p, r), VecAdd(p, r))
+end)
+
+function acts.push(a, size)
+	local list, err = targets(a)
+	if not list then return nil, err end
+	local h = list[1]
+	if not isBody(h) or not IsBodyDynamic(h) then return nil, "That object is fixed in place and cannot be pushed." end
+	local dir = TransformToParentVec(GetPlayerEyeTransform(0), Vec(0, 0, -1))
+	ApplyBodyImpulse(h, centerOf(h), VecScale(dir, GetBodyMass(h) * size))
+	return playerState()
+end
+
+function acts.enter_vehicle(a)
+	if dead() then return nil, "The player is dead. Respawn first." end
+	local v = 0
+	if a.id then
+		local list, err = targets(a)
+		if not list then return nil, err end
+		v = vehicleOf(list[1])
+		if v == 0 then return nil, "That object is not a vehicle." end
+	else
+		if not a.tag then
+			local _, shape = lookRay()
+			if shape and shape ~= 0 then v = vehicleOf(shape) end
+		end
+		if v == 0 then v = nearest(FindVehicles(a.tag or "", true), function(h) return GetVehicleTransform(h).pos end) end
+		if not v then return nil, a.tag and "No vehicle has the tag '" .. a.tag .. "'." or "There is no vehicle in this level." end
+	end
+	finish("stopped")
+	SetPlayerVehicle(v, 0)
+	return function() return GetPlayerVehicle(0) == v and playerState() or nil end, "The player could not get into the vehicle. It may be broken."
+end
+
+function acts.exit_vehicle()
+	if GetPlayerVehicle(0) == 0 then return nil, "The player is not in a vehicle." end
+	finish("stopped")
+	SetPlayerVehicle(0, 0)
+	return function() return GetPlayerVehicle(0) == 0 and playerState() or nil end, "The player could not leave the vehicle."
+end
+
+function acts.release()
+	ReleasePlayerGrab(0)
+	return playerState()
+end
+
+function acts.stop()
+	finish("stopped")
+	return playerState()
+end
+
+function ops.act(a)
+	return acts[a.action](a, tonumber(a.size))
+end
+
+function ops.walk(a)
+	if dead() then return nil, "The player is dead. Respawn first." end
+	if GetPlayerVehicle(0) ~= 0 then return nil, "The player is in a vehicle. Drive, or leave it first." end
+	local dest, err
+	if a.pos or a.id or a.tag then
+		dest, err = aimPoint(a)
+		if not dest then return nil, err end
+	end
+	local start = GetPlayerTransform(0)
+	local dir = not dest and VecNormalize(flat(TransformToParentVec(start, Vec(tonumber(a.right), 0, -tonumber(a.forward)))))
+	activity = { kind = "walk", state = "running", left = tonumber(a.seconds), speed = tonumber(a.speed), dest = dest, dir = dir, mark = start.pos, since = 0 }
+	return playerState()
+end
+
+function ops.drive(a)
+	local v = GetPlayerVehicle(0)
+	if v == 0 then return nil, "The player is not in a vehicle." end
+	activity = { kind = "drive", state = "running", left = tonumber(a.seconds), vehicle = v, drive = tonumber(a.drive), steer = tonumber(a.steer), brake = a.handbrake == "1" }
+	return playerState()
+end
+
+local steps = {}
+
+function steps.walk(w, dt)
+	if GetPlayerVehicle(0) ~= 0 then return "the player got into a vehicle" end
+	local pos = GetPlayerTransform(0).pos
+	local dir = w.dir
+	if w.dest then
+		local d = flat(VecSub(w.dest, pos))
+		if VecLength(d) < math.max(0.5, w.speed * dt) then return "arrived" end
+		dir = VecNormalize(d)
+	end
+	w.since = w.since + dt
+	if w.since >= 1 then
+		if VecLength(flat(VecSub(pos, w.mark))) < w.speed * 0.1 then return "stuck" end
+		w.mark, w.since = pos, 0
+	end
+	SetPlayerVelocity(Vec(dir[1] * w.speed, GetPlayerVelocity(0)[2], dir[3] * w.speed), 0)
+end
+
+function steps.drive(d)
+	if GetPlayerVehicle(0) ~= d.vehicle then return "the player left the vehicle" end
+	DriveVehicle(d.vehicle, d.drive, d.steer, d.brake)
+end
+
+local function playerTick(dt)
+	if settings.god then SetPlayerParam("godMode", true, 0) end
+	if settings.fly then SetPlayerParam("flyMode", true, 0) end
+	if settings.speed then SetPlayerWalkingSpeed(settings.speed, 0) end
+	if settings.time then SetTimeScale(settings.time) end
+	if activity and activity.state == "running" then
+		activity.left = activity.left - dt
+		local over = dead() and "the player died" or activity.left <= 0 and "time is up" or steps[activity.kind](activity, dt)
+		if over then finish(over) end
+	end
+end
+`;
+
 // src/live-mod.ts
 var LINK_FOLDER = "Claude Live Link";
-var LINK_VERSION = 1;
+var LINK_VERSION = 2;
 var LINK_INFO = `name = ${LINK_FOLDER}
 author = teardown-mcp
-description = Lets the Teardown MCP server change the running level. Created and updated by the server.
+description = Lets the Teardown MCP server change the running level and control the player. Created and updated by the server.
 tags = Tool
 version = 2
 `;
@@ -27525,9 +27923,9 @@ local function lookRay()
 	local eye = GetPlayerEyeTransform(0)
 	local dir = TransformToParentVec(eye, Vec(0, 0, -1))
 	QueryRejectPlayer(0)
-	local hit, dist, _, shape = QueryRaycast(eye.pos, dir, 200)
+	local hit, dist, normal, shape = QueryRaycast(eye.pos, dir, 200)
 	if not hit then return nil end
-	return VecAdd(eye.pos, VecScale(dir, dist)), shape
+	return VecAdd(eye.pos, VecScale(dir, dist)), shape, normal
 end
 
 -- The objects a command points at, or nil and a reason.
@@ -27537,6 +27935,7 @@ local function targets(a)
 		if tonumber(s) ~= session then return nil, "That id is from before the level was started or restarted. Use live_find again." end
 		h = tonumber(h)
 		if not IsHandleValid(h) then return nil, "That object no longer exists. Use live_find again." end
+		if GetEntityType(h) == "vehicle" then h = GetVehicleBody(h) end
 		return { h }
 	elseif a.tag then
 		local found = collect(FindShapes(a.tag, true), FindBodies(a.tag, true))
@@ -27622,6 +28021,7 @@ function ops.delete(a)
 	return { deleted = #list, objects = gone }
 end
 
+${PLAYER_LUA}
 local function commandFile(id)
 	return "MOD/live/cmd_" .. id .. ".xml"
 end
@@ -27637,6 +28037,25 @@ local function readCommand(id)
 	return a
 end
 
+local function answer(token, result, err)
+	local reply = obj(result or { error = err })
+	reply.token = token
+	reply.link = LINK_VERSION
+	SetString(PREFIX .. "reply", encode(reply))
+end
+
+-- A command that needs the game to react first: checked every tick until it has a result.
+local pending
+
+local function checkPending(dt)
+	local ok, result = pcall(pending.check)
+	pending.left = pending.left - dt
+	if ok and not result and pending.left > 0 then return end
+	local p = pending
+	pending = nil
+	answer(p.token, ok and result or nil, ok and p.err or "Error in the companion mod: " .. tostring(result))
+end
+
 local function run(id)
 	local token = ""
 	local ok, result, err = pcall(function()
@@ -27645,11 +28064,12 @@ local function run(id)
 		if not ops[a.op] then return nil, "The companion mod does not know this command. Run live_setup, then restart the level." end
 		return ops[a.op](a)
 	end)
+	if ok and type(result) == "function" then
+		pending = { check = result, err = err, token = token, left = 1 }
+		return
+	end
 	if not ok then result, err = nil, "Error in the companion mod: " .. tostring(result) end
-	local reply = obj(result or { error = err })
-	reply.token = token
-	reply.link = LINK_VERSION
-	SetString(PREFIX .. "reply", encode(reply))
+	answer(token, result, err)
 end
 
 function server.init()
@@ -27662,6 +28082,11 @@ function server.init()
 end
 
 function server.tick(dt)
+	playerTick(dt)
+	if pending then
+		checkPending(dt)
+		return
+	end
 	wait = wait - dt
 	if wait > 0 then return end
 	wait = 0.1
@@ -27703,25 +28128,25 @@ function installLink(ctx) {
     throw new ToolError(`A mod folder named "${LINK_FOLDER}" exists that this server did not create, so it was left alone. Rename it first.`);
   fs8.mkdirSync(path7.join(root, "live"), { recursive: true });
   const mod = resolveMod(ctx.config, LINK_FOLDER);
-  for (const [name, text2] of Object.entries(files)) {
+  for (const [name, text3] of Object.entries(files)) {
     const file = resolveInMod(mod, name);
     if (ctx.store.exists(file)) ctx.store.read(file);
-    overwrite(ctx, file, text2);
+    overwrite(ctx, file, text3);
   }
   return { state: before === "missing" ? "installed" : "updated" };
 }
 function savedData(ctx, mod) {
-  let text2;
+  let text3;
   try {
-    text2 = fs8.readFileSync(ctx.config.savegame, "utf8");
+    text3 = fs8.readFileSync(ctx.config.savegame, "utf8");
   } catch {
     return {};
   }
-  const id = gameModId(mod);
-  const start = text2.indexOf(`<${id}>`);
-  const end = text2.indexOf(`</${id}>`, start);
+  const id2 = gameModId(mod);
+  const start = text3.indexOf(`<${id2}>`);
+  const end = text3.indexOf(`</${id2}>`, start);
   if (start < 0 || end < 0) return {};
-  return Object.fromEntries([...text2.slice(start, end).matchAll(/<(\w+) value=(?:"([^"]*)"|'([^']*)')\s*\/>/g)].map((m) => [m[1], decode2(m[2] ?? m[3])]));
+  return Object.fromEntries([...text3.slice(start, end).matchAll(/<(\w+) value=(?:"([^"]*)"|'([^']*)')\s*\/>/g)].map((m) => [m[1], decode2(m[2] ?? m[3])]));
 }
 var sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
 var encodeValue = (v) => [...Buffer.from(v)].map((b) => /[\w.,:/-]/.test(String.fromCharCode(b)) && b < 128 ? String.fromCharCode(b) : `%${b.toString(16).padStart(2, "0")}`).join("");
@@ -27738,8 +28163,8 @@ async function send(ctx, op, args, spawnXml) {
   if (!mod) throw new ToolError("The live link is not installed. Run live_setup first.");
   const dir = path7.join(mod.root, "live");
   fs8.mkdirSync(dir, { recursive: true });
-  const id = Math.max(Number(savedData(ctx, mod).next) || 1, lastDone + 1);
-  const file = path7.join(dir, `cmd_${id}.xml`);
+  const id2 = Math.max(Number(savedData(ctx, mod).next) || 1, lastDone + 1);
+  const file = path7.join(dir, `cmd_${id2}.xml`);
   const token = crypto3.randomBytes(8).toString("hex");
   const temp = path7.join(dir, `.${token}.tmp`);
   const body = path7.join(dir, `body_${token}.xml`);
@@ -27768,14 +28193,14 @@ async function send(ctx, op, args, spawnXml) {
         const raw = savedData(ctx, mod).reply;
         if (!raw?.includes(token)) continue;
         const { token: _, link, error: error2, ...reply } = JSON.parse(raw);
-        lastDone = id;
+        lastDone = id2;
         if (error2) throw new ToolError(String(error2));
         return link === LINK_VERSION ? reply : { ...reply, note: "The game is running another version of the companion mod. Run live_setup, then restart the level." };
       }
     } finally {
       fs8.rmSync(file, { force: true });
     }
-    const started = Number(savedData(ctx, mod).next) > id;
+    const started = Number(savedData(ctx, mod).next) > id2;
     throw new ToolError(
       started ? "The game picked up the command but sent no reply, so it may or may not have taken effect. Check with live_find." : `The game did not answer, and the command was withdrawn. Check that "${LINK_FOLDER}" is enabled in the Mod Manager, that a level is running and not paused, and that the level was started after enabling it.`
     );
@@ -27841,9 +28266,9 @@ function registerLiveTools(server, ctx) {
       limit: number2().int().min(1).max(100).default(20)
     },
     annotations: READ
-  }, ({ tag, looking_at, limit }) => {
-    if (tag !== void 0 && looking_at) throw new ToolError("Use either tag or looking_at.");
-    return sendLive(ctx, "find", { tag, look: looking_at ? "1" : void 0, limit: String(limit) });
+  }, ({ tag: tag2, looking_at, limit }) => {
+    if (tag2 !== void 0 && looking_at) throw new ToolError("Use either tag or looking_at.");
+    return sendLive(ctx, "find", { tag: tag2, look: looking_at ? "1" : void 0, limit: String(limit) });
   });
   defineTool(server, "live_spawn", {
     title: "Spawn into the running level",
@@ -27894,6 +28319,139 @@ function registerLiveTools(server, ctx) {
   }, (a) => sendLive(ctx, "delete", pick2(a)));
 }
 
+// src/tools/player.ts
+var id = target.id.describe("Object or vehicle id from live_player or live_find.");
+var tag = target.tag.describe("Tag of a marker (location), object or vehicle. If several match, the nearest is used.");
+var degrees = number2().min(-360).max(360);
+var flag = (v) => v === void 0 ? void 0 : v ? "1" : "0";
+var text2 = (v) => v?.toString();
+var SIZES = {
+  shoot: [1, 0.1, 10, "strength"],
+  explode: [1, 0.5, 4, "explosion size"],
+  break: [1, 0.1, 10, "hole radius in metres"],
+  paint: [1, 0.1, 5, "radius in metres"],
+  extinguish: [3, 0.1, 50, "radius in metres"],
+  push: [5, 0.1, 100, "speed in metres per second"]
+};
+var AIMED = ["shoot", "explode", "burn", "break", "paint", "extinguish"];
+var TARGETED = [...AIMED, "push", "enter_vehicle"];
+var ACTIONS = ["kill", "respawn", "jump", ...TARGETED, "exit_vehicle", "release", "stop"];
+function atMostOne(given) {
+  const names = Object.keys(given).filter((k) => given[k] !== void 0 && given[k] !== false);
+  if (names.length > 1) throw new ToolError(`Use only one of ${Object.keys(given).join(", ")}.`);
+  return names;
+}
+function registerPlayerTools(server, ctx) {
+  defineTool(server, "live_player", {
+    title: "Look at the player",
+    description: "The player in the running level: position, direction, health, tools and ammo, vehicle, what they look at, the nearest vehicles, active settings and the current walk or drive.",
+    input: {},
+    annotations: READ
+  }, () => sendLive(ctx, "player", {}));
+  defineTool(server, "live_teleport", {
+    title: "Teleport the player",
+    description: "Move the player at once: to a position, by an offset, to a marker or onto an object, or to where they look. Give only yaw or pitch to turn on the spot. Leaves a vehicle first. It does not check that there is room at a given position.",
+    input: {
+      pos: vec3.optional().describe("World position of the feet, in metres; Y is up."),
+      move_by: vec3.optional().describe("Offset in metres along the world axes."),
+      id,
+      tag,
+      looking_at: boolean2().default(false).describe("Go to the surface under the crosshair."),
+      yaw: degrees.optional().describe("Direction in degrees: 0 is north (-Z), 90 is west (-X)."),
+      pitch: number2().min(-89).max(89).optional().describe("Degrees; up is positive.")
+    },
+    annotations: EDIT
+  }, ({ pos, move_by, id: id2, tag: tag2, looking_at, yaw, pitch }) => {
+    if (!atMostOne({ pos, move_by, id: id2, tag: tag2, looking_at }).length && yaw === void 0 && pitch === void 0)
+      throw new ToolError("Say where to: pos, move_by, id, tag or looking_at. Or give yaw or pitch to turn.");
+    return sendLive(ctx, "teleport", { pos: join(pos), by: join(move_by), id: id2, tag: tag2, look: looking_at ? "1" : void 0, yaw: text2(yaw), pitch: text2(pitch) });
+  });
+  defineTool(server, "live_action", {
+    title: "Make the player do something",
+    description: `Do one thing in the running level.
+kill, respawn, jump, release (let go of what is held), exit_vehicle, stop (end a walk or drive).
+${AIMED.join(", ")}: at pos, id or tag, or else where the player looks. These act directly and use no ammo.
+push: a loose object by id or tag, or else the one they look at, away from the player.
+enter_vehicle: by id or tag, or else the one they look at, or the nearest.
+Damage to the level lasts until it restarts.`,
+    input: {
+      action: _enum(ACTIONS),
+      pos: vec3.optional().describe("World position to aim at."),
+      id,
+      tag,
+      size: number2().optional().describe(Object.entries(SIZES).map(([k, [d, lo, hi, what]]) => `${k}: ${what}, ${lo} to ${hi}, default ${d}`).join("; ") + "."),
+      projectile: _enum(["bullet", "gun", "shotgun", "rocket"]).default("bullet").describe("For shoot.")
+    },
+    annotations: REPLACE
+  }, ({ action, pos, id: id2, tag: tag2, size, projectile }) => {
+    const aim = atMostOne({ pos, id: id2, tag: tag2 });
+    if (aim.length && !TARGETED.includes(action)) throw new ToolError(`${action} takes no target.`);
+    if (pos && !AIMED.includes(action)) throw new ToolError(`${action} needs an id or tag, not a position.`);
+    const range = SIZES[action];
+    if (size !== void 0 && !range) throw new ToolError(`${action} has no size.`);
+    if (size !== void 0 && range && (size < range[1] || size > range[2])) throw new ToolError(`For ${action}, size (${range[3]}) must be from ${range[1]} to ${range[2]}.`);
+    return sendLive(ctx, "act", { action, pos: join(pos), id: id2, tag: tag2, size: text2(size ?? range?.[0]), kind: action === "shoot" ? projectile : void 0 });
+  });
+  defineTool(server, "live_set_player", {
+    title: "Change the player's settings",
+    description: "Set health, tool, ammo, view direction, god mode, flying, walking speed or game speed. The last four stay on until changed or the level restarts.",
+    input: {
+      health: number2().min(0.01).max(1).optional().describe("From 0.01 to 1. To kill, use live_action."),
+      tool: string2().regex(/^[\w-]+$/).optional().describe('Tool id from live_player, such as "gun", or "none". It is unlocked if needed.'),
+      ammo: number2().int().min(0).max(9999).optional().describe("Ammo for that tool, or the one in hand. 9999 never runs out."),
+      look_at: vec3.optional().describe("World position to look at."),
+      god_mode: boolean2().optional().describe("The player loses no health."),
+      fly: boolean2().optional(),
+      walking_speed: number2().min(0).max(100).optional().describe("Metres per second; the game's own is about 7. 0 means back to normal."),
+      time_scale: number2().min(0.05).max(2).optional().describe("1 is normal, 0.2 is slow motion.")
+    },
+    annotations: EDIT
+  }, (a) => {
+    if (!Object.values(a).some((v) => v !== void 0)) throw new ToolError("Give at least one setting.");
+    if (a.tool === "none" && a.ammo !== void 0) throw new ToolError('The tool "none" has no ammo.');
+    return sendLive(ctx, "set", {
+      health: text2(a.health),
+      tool: a.tool,
+      ammo: text2(a.ammo),
+      look_at: join(a.look_at),
+      god: flag(a.god_mode),
+      fly: flag(a.fly),
+      speed: text2(a.walking_speed),
+      time: text2(a.time_scale)
+    });
+  });
+  defineTool(server, "live_walk", {
+    title: "Walk the player",
+    description: "Walk in a straight line to a position, marker or object, or in a direction for some seconds. It does not find a way around obstacles. Returns at once; live_player shows whether it is running, arrived, stuck or out of time, and live_action stop ends it.",
+    input: {
+      pos: vec3.optional(),
+      id,
+      tag,
+      forward: number2().min(-1).max(1).optional().describe("Without a destination: 1 is forward, -1 back."),
+      right: number2().min(-1).max(1).optional().describe("Without a destination: 1 is right, -1 left."),
+      speed: number2().min(0.5).max(50).default(5).describe("Metres per second."),
+      seconds: number2().min(0.1).max(120).optional().describe("Longest time to walk. Default: 30 to a destination, 2 in a direction.")
+    },
+    annotations: EDIT
+  }, ({ pos, id: id2, tag: tag2, forward, right, speed, seconds }) => {
+    const there = atMostOne({ pos, id: id2, tag: tag2 }).length > 0;
+    if (there === Boolean(forward || right)) throw new ToolError("Give either a destination (pos, id or tag) or a direction (forward, right).");
+    const way = there ? { pos: join(pos), id: id2, tag: tag2 } : { forward: text2(forward ?? 0), right: text2(right ?? 0) };
+    return sendLive(ctx, "walk", { ...way, speed: text2(speed), seconds: text2(seconds ?? (there ? 30 : 2)) });
+  });
+  defineTool(server, "live_drive", {
+    title: "Drive the player's vehicle",
+    description: "Hold the controls of the vehicle the player is in for some seconds. Use live_action enter_vehicle first. Returns at once; live_player shows where it got to, and live_action stop lets go.",
+    input: {
+      drive: number2().min(-1).max(1).describe("1 is full speed ahead, -1 reverse."),
+      steer: number2().min(-1).max(1).default(0).describe("-1 is left, 1 is right."),
+      handbrake: boolean2().default(false),
+      seconds: number2().min(0.1).max(120).default(2)
+    },
+    annotations: EDIT
+  }, ({ drive, steer, handbrake, seconds }) => sendLive(ctx, "drive", { drive: text2(drive), steer: text2(steer), handbrake: flag(handbrake), seconds: text2(seconds) }));
+}
+
 // src/tools/scenes.ts
 var at = { mod: modArg, file: sceneArg };
 function registerSceneTools(server, ctx) {
@@ -27903,8 +28461,8 @@ function registerSceneTools(server, ctx) {
     input: { ...at, under: selector.optional(), depth: number2().int().min(0).max(50).default(3), max_lines: number2().int().min(1).max(2e3).default(300) },
     annotations: READ
   }, (a) => {
-    const { text: text2, ...counts } = sceneTree(loadScene(ctx, a.mod, a.file), a);
-    return new Document({ file: a.file, ...counts }, text2);
+    const { text: text3, ...counts } = sceneTree(loadScene(ctx, a.mod, a.file), a);
+    return new Document({ file: a.file, ...counts }, text3);
   });
   defineTool(server, "find_entities", {
     title: "Find entities",
@@ -28011,8 +28569,8 @@ function registerSceneTools(server, ctx) {
 
 // src/tools/scripts.ts
 var allow = boolean2().default(false).describe("Save even if the script does not parse.");
-function refuseBroken(text2, allowed, file) {
-  const { error: error2 } = checkLua(text2);
+function refuseBroken(text3, allowed, file) {
+  const { error: error2 } = checkLua(text3);
   if (error2 && !allowed) throw new ToolError(`Nothing was written. ${file} would have a syntax error at line ${error2.line}, column ${error2.column}: ${error2.message}. Teardown uses Lua 5.1 (no goto, no bitwise operators, no +=).`);
 }
 function registerScriptTools(server, ctx) {
@@ -28046,16 +28604,16 @@ function registerScriptTools(server, ctx) {
     const file = openScript(ctx, a.mod, a.file);
     const before = ctx.store.readForEdit(file, false);
     const eol = (s) => before.includes("\r\n") ? s.replace(/\r?\n/g, "\r\n") : s.replace(/\r\n/g, "\n");
-    let text2 = before;
+    let text3 = before;
     a.edits.forEach((e, i) => {
-      const parts = text2.split(eol(e.old_text));
+      const parts = text3.split(eol(e.old_text));
       if (parts.length === 1) throw new ToolError(`Nothing was written. The old_text of edit ${i + 1} was not found in ${file.rel}. Read the file and copy the text exactly.`);
       if (parts.length > 2 && !e.replace_all) throw new ToolError(`Nothing was written. The old_text of edit ${i + 1} appears ${parts.length - 1} times. Include more surrounding text, or set replace_all.`);
-      text2 = parts.join(eol(e.new_text));
+      text3 = parts.join(eol(e.new_text));
     });
-    refuseBroken(text2, a.allow_syntax_errors || !checkLua(before).ok, file.rel);
-    const { error: error2 } = checkLua(text2);
-    return { file: file.rel, ...ctx.store.write(file, text2), ...error2 ? { syntax_error: error2 } : {} };
+    refuseBroken(text3, a.allow_syntax_errors || !checkLua(before).ok, file.rel);
+    const { error: error2 } = checkLua(text3);
+    return { file: file.rel, ...ctx.store.write(file, text3), ...error2 ? { syntax_error: error2 } : {} };
   });
   defineTool(server, "check_lua", {
     title: "Check Lua syntax",
@@ -28077,15 +28635,16 @@ function registerScriptTools(server, ctx) {
 var INSTRUCTIONS = `Edits Teardown mod files on disk. Begin with list_mods, then get_scene_tree or scan_mod. Prefer entity tools over write_scene_xml, and run validate_mod after changes.
 It does not control the editor: the user must reload the level to see scene changes, and saving an older copy in the editor overwrites them. If a tool says a file changed, read it again before editing.
 Every change to an existing file makes a backup, which restore_backup can bring back.
-The live_ tools change a level while it is being played, through a companion mod (live_setup, then live_status). Those changes are temporary; to keep one, also edit the scene file.`;
+The live_ tools change a level while it is being played and control the player (teleport, kill, tools, vehicles and more), through a companion mod (live_setup, then live_status). Those changes are temporary; to keep one, also edit the scene file.`;
 function createServer(config3) {
-  const server = new McpServer({ name: "teardown-mcp", title: "Teardown Mod Editor", version: "1.1.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "teardown-mcp", title: "Teardown Mod Editor", version: "1.2.0" }, { instructions: INSTRUCTIONS });
   const ctx = { config: config3, store: new FileStore(config3) };
   registerModTools(server, ctx);
   registerSceneTools(server, ctx);
   registerAssetTools(server, ctx);
   registerScriptTools(server, ctx);
   registerLiveTools(server, ctx);
+  registerPlayerTools(server, ctx);
   registerResources(server, ctx);
   registerPrompts(server);
   return server;

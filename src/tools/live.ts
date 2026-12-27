@@ -7,12 +7,12 @@ import { gameModId, installLink, linkState, sendLive } from "../live.js";
 import { parseXml, serializeNode, XmlElement } from "../xml.js";
 
 const TEMPORARY = "Changes only the running level: it is gone after a restart, and scene files stay as they are.";
-const target = {
+export const target = {
   id: z.string().regex(/^\d+:\d+$/).optional().describe("Object id from live_find or live_spawn. Valid until the level restarts."),
   tag: z.string().regex(/^[^\s=]+$/).optional().describe("Tag name, without a value."),
   all: z.boolean().default(false).describe("With tag: act on every match. Otherwise several matches are refused."),
 };
-const join = (v?: number[]) => v?.map((n) => n.toFixed(4)).join(",");
+export const join = (v?: number[]) => v?.map((n) => n.toFixed(4)).join(",");
 
 function pick(a: { id?: string | undefined; tag?: string | undefined; all: boolean }): Record<string, string | undefined> {
   if ((a.id === undefined) === (a.tag === undefined)) throw new ToolError("Give either id or tag.");

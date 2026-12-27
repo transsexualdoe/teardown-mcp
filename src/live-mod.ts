@@ -1,3 +1,5 @@
+import { PLAYER_LUA } from "./live-player-lua.js";
+
 /**
  * The companion mod that runs inside the game. All live logic is here; the server only sends data.
  *
@@ -5,11 +7,11 @@
  * tagged location, and replies leave through the mod's saved data (see live.ts).
  */
 export const LINK_FOLDER = "Claude Live Link";
-export const LINK_VERSION = 1;
+export const LINK_VERSION = 2;
 
 export const LINK_INFO = `name = ${LINK_FOLDER}
 author = teardown-mcp
-description = Lets the Teardown MCP server change the running level. Created and updated by the server.
+description = Lets the Teardown MCP server change the running level and control the player. Created and updated by the server.
 tags = Tool
 version = 2
 `;
@@ -132,9 +134,9 @@ local function lookRay()
 	local eye = GetPlayerEyeTransform(0)
 	local dir = TransformToParentVec(eye, Vec(0, 0, -1))
 	QueryRejectPlayer(0)
-	local hit, dist, _, shape = QueryRaycast(eye.pos, dir, 200)
+	local hit, dist, normal, shape = QueryRaycast(eye.pos, dir, 200)
 	if not hit then return nil end
-	return VecAdd(eye.pos, VecScale(dir, dist)), shape
+	return VecAdd(eye.pos, VecScale(dir, dist)), shape, normal
 end
 
 -- The objects a command points at, or nil and a reason.
@@ -144,6 +146,7 @@ local function targets(a)
 		if tonumber(s) ~= session then return nil, "That id is from before the level was started or restarted. Use live_find again." end
 		h = tonumber(h)
 		if not IsHandleValid(h) then return nil, "That object no longer exists. Use live_find again." end
+		if GetEntityType(h) == "vehicle" then h = GetVehicleBody(h) end
 		return { h }
 	elseif a.tag then
 		local found = collect(FindShapes(a.tag, true), FindBodies(a.tag, true))
@@ -229,6 +232,7 @@ function ops.delete(a)
 	return { deleted = #list, objects = gone }
 end
 
+${PLAYER_LUA}
 local function commandFile(id)
 	return "MOD/live/cmd_" .. id .. ".xml"
 end
@@ -244,6 +248,25 @@ local function readCommand(id)
 	return a
 end
 
+local function answer(token, result, err)
+	local reply = obj(result or { error = err })
+	reply.token = token
+	reply.link = LINK_VERSION
+	SetString(PREFIX .. "reply", encode(reply))
+end
+
+-- A command that needs the game to react first: checked every tick until it has a result.
+local pending
+
+local function checkPending(dt)
+	local ok, result = pcall(pending.check)
+	pending.left = pending.left - dt
+	if ok and not result and pending.left > 0 then return end
+	local p = pending
+	pending = nil
+	answer(p.token, ok and result or nil, ok and p.err or "Error in the companion mod: " .. tostring(result))
+end
+
 local function run(id)
 	local token = ""
 	local ok, result, err = pcall(function()
@@ -252,11 +275,12 @@ local function run(id)
 		if not ops[a.op] then return nil, "The companion mod does not know this command. Run live_setup, then restart the level." end
 		return ops[a.op](a)
 	end)
+	if ok and type(result) == "function" then
+		pending = { check = result, err = err, token = token, left = 1 }
+		return
+	end
 	if not ok then result, err = nil, "Error in the companion mod: " .. tostring(result) end
-	local reply = obj(result or { error = err })
-	reply.token = token
-	reply.link = LINK_VERSION
-	SetString(PREFIX .. "reply", encode(reply))
+	answer(token, result, err)
 end
 
 function server.init()
@@ -269,6 +293,11 @@ function server.init()
 end
 
 function server.tick(dt)
+	playerTick(dt)
+	if pending then
+		checkPending(dt)
+		return
+	end
 	wait = wait - dt
 	if wait > 0 then return end
 	wait = 0.1

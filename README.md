@@ -70,6 +70,12 @@ Without the game installed, everything works except checking and reading `BUILT-
 2. In Teardown, open the Mod Manager, enable it, and start any level.
 3. Ask for something, for example "put a red box where I'm looking", "move it up two metres" or "delete what I'm looking at".
 
+### Control the player
+
+Ask for things like "teleport me onto that roof", "kill me", "respawn", "give me the rocket launcher with 50 rounds", "turn on god mode and let me fly", "get in the nearest car and drive forward for five seconds" or "blow up what I'm looking at".
+
+After updating from 1.1, set up the live link again and restart the level, so the game loads the new version of the mod.
+
 Live changes are temporary: they are gone when the level restarts, and your scene files stay as they are. Nothing is injected into the game. Claude leaves numbered files in the mod's `live` folder, the mod runs them, and it answers through its own saved data.
 
 ## What it offers
@@ -81,6 +87,7 @@ Live changes are temporary: they are gone when the level restarts, and your scen
 | Assets | `list_vox_assets` `inspect_vox` `find_asset_usage` `replace_asset_reference` `check_asset_paths` |
 | Scripts | `read_script` `write_script` `edit_script` `check_lua` |
 | Running level | `live_setup` `live_status` `live_find` `live_spawn` `live_move` `live_delete` |
+| Player | `live_player` `live_teleport` `live_action` `live_set_player` `live_walk` `live_drive` |
 
 **Resources:** `teardown://mods`, `teardown://reference/entities`, and `teardown://mods/{mod}/` followed by `info`, `scene/{file}` or `script/{file}`.
 **Prompts:** `new_mod`, `review_mod`, `add_scripted_object`.
@@ -99,6 +106,7 @@ An entity is chosen by exactly one of `path` (`scene/group[2]/vox[1]`), `id`, `n
 
 - **It edits files, not the open editor.** Reload the level to see changes. If you save an older copy in the editor, it overwrites them.
 - The live link works while a level runs, not in the editor or while the game is paused. It finds objects by tag, by distance or by where you look, because entity names do not exist in the running game.
+- The player tools control the host only. The game gives scripts no way to press keys, so grabbing objects, using menus and pressing the interact key are not possible, and shots and explosions happen directly instead of through the tool in hand. Walking goes in a straight line.
 - Lua is checked for syntax only, and only the first error in each file is reported.
 - Asset paths that a script builds at run time cannot be checked.
 - Moving an entity to another parent keeps its local position, so it can shift in the world.
