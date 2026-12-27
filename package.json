@@ -1,6 +1,6 @@
 {
   "name": "teardown-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for editing Teardown mods: scenes, vox assets, info.txt and Lua",
   "type": "module",
   "private": true,

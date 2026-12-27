@@ -25,14 +25,14 @@ export function defineTool<S extends z.ZodRawShape>(
   server: McpServer,
   name: string,
   config: { title: string; description: string; input: S; annotations: ToolAnnotations },
-  run: (args: z.output<z.ZodObject<S>>) => object,
+  run: (args: z.output<z.ZodObject<S>>) => object | Promise<object>,
 ): void {
   server.registerTool(
     name,
     { title: config.title, description: config.description, inputSchema: z.strictObject(config.input), annotations: config.annotations },
-    (args) => {
+    async (args) => {
       try {
-        const result = run(args as z.output<z.ZodObject<S>>);
+        const result = await run(args as z.output<z.ZodObject<S>>);
         const blocks = result instanceof Document ? [JSON.stringify(result.header), result.text] : [JSON.stringify(result, null, 1)];
         return { content: blocks.map((text) => ({ type: "text" as const, text })) };
       } catch (e) {

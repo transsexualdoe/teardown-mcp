@@ -5,7 +5,7 @@ Approved 2026-12-27.
 **Intent.** Let an AI client edit Teardown mods (scenes, `.vox` references, `info.txt`, Lua) without breaking files, and check a mod before it is launched.
 
 **Goals.** Structured scene edits, whole-mod validation with file and line numbers, minimal diffs, undo.
-**Non-goals.** Driving the running editor, editing voxels, publishing to Workshop.
+**Non-goals.** Driving the editor, editing voxels, publishing to Workshop.
 **Must never happen.** Writing outside the user's mods folder, silently overwriting newer work, reformatting untouched parts of a scene.
 
 ## Approaches considered
@@ -27,4 +27,6 @@ Approved 2026-12-27.
 - **Conflicts.** The server remembers the content it last showed for each file. If the disk differs, the edit is refused. Paths and full overwrites need a prior read.
 - **Backups.** Copy to `~/.teardown-mcp/backups` before each overwrite, newest 20 per file. Not inside the mod, which would be uploaded with it.
 - **Sources.** Own mods are writable; `builtin:<name>` and `workshop:<id>` are read-only.
+- **Live link.** Game scripts have no network or file access, but `HasFile` sees files added while a level runs. So commands are numbered prefab files holding one tagged location, and the companion mod replies through `savegame.mod`, which the game writes to disk at once. The server never writes the savegame. Commands are data; all logic is in the mod. Unanswered commands are withdrawn, and any left over are skipped at level start, so nothing runs late.
+- **No injection, no automatic editor reload.** Injection breaks with each game update. The editor has no reload command, and driving its Open dialog coincided with a crash in testing.
 - **Lua and XML writes** that do not parse are refused.

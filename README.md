@@ -1,6 +1,6 @@
 # Teardown MCP server
 
-Lets Claude, or any other MCP client, edit Teardown mods: scenes, `.vox` references, `info.txt` and Lua scripts. It also checks a mod for problems before you launch the game. It works on the files, not inside the running editor.
+Lets Claude, or any other MCP client, edit Teardown mods: scenes, `.vox` references, `info.txt` and Lua scripts. It also checks a mod for problems before you launch the game. It works on the files, and can also change a level while you play it.
 
 ## Install as a Claude Code plugin
 
@@ -54,6 +54,7 @@ Folders are found automatically. To override one, add an `env` block next to `ar
 | `TEARDOWN_GAME_DIR` | the Steam library that contains Teardown |
 | `TEARDOWN_WORKSHOP_DIR` | the Workshop folder in the Steam libraries |
 | `TEARDOWN_BACKUP_DIR` | `.teardown-mcp\backups` in your user folder |
+| `TEARDOWN_SAVEGAME` | `Teardown\savegame.xml` in your local app data (only read, for the live link) |
 
 Without the game installed, everything works except checking and reading `BUILT-IN/` assets.
 
@@ -63,6 +64,14 @@ Without the game installed, everything works except checking and reading `BUILT-
 - "Add three street lights along the road in main.xml, 5 metres apart."
 - "Which .vox files in this mod are unused?"
 
+## Change a running level
+
+1. Ask Claude to "set up the Teardown live link". This adds a small mod called **Claude Live Link** to your mods folder.
+2. In Teardown, open the Mod Manager, enable it, and start any level.
+3. Ask for something, for example "put a red box where I'm looking", "move it up two metres" or "delete what I'm looking at".
+
+Live changes are temporary: they are gone when the level restarts, and your scene files stay as they are. Nothing is injected into the game. Claude leaves numbered files in the mod's `live` folder, the mod runs them, and it answers through its own saved data.
+
 ## What it offers
 
 | Area | Tools |
@@ -71,6 +80,7 @@ Without the game installed, everything works except checking and reading `BUILT-
 | Scenes | `get_scene_tree` `find_entities` `get_entity` `add_entity` `update_entity` `transform_entity` `move_entity` `duplicate_entity` `remove_entity` `read_scene_xml` `write_scene_xml` |
 | Assets | `list_vox_assets` `inspect_vox` `find_asset_usage` `replace_asset_reference` `check_asset_paths` |
 | Scripts | `read_script` `write_script` `edit_script` `check_lua` |
+| Running level | `live_setup` `live_status` `live_find` `live_spawn` `live_move` `live_delete` |
 
 **Resources:** `teardown://mods`, `teardown://reference/entities`, and `teardown://mods/{mod}/` followed by `info`, `scene/{file}` or `script/{file}`.
 **Prompts:** `new_mod`, `review_mod`, `add_scripted_object`.
@@ -79,7 +89,7 @@ An entity is chosen by exactly one of `path` (`scene/group[2]/vox[1]`), `id`, `n
 
 ## How it protects your work
 
-- It writes only inside your mods folder. Built-in and Workshop mods are read-only.
+- It writes only inside your mods folder, and `live_setup` adds one mod there. Built-in and Workshop mods are read-only.
 - Each file is backed up before it is overwritten. The newest 20 backups per file are kept.
 - If a file changed since Claude last read it, for example because you saved in the editor, the edit is refused.
 - Scenes and scripts that would not parse are not saved. A script can be forced with `allow_syntax_errors`.
@@ -88,6 +98,7 @@ An entity is chosen by exactly one of `path` (`scene/group[2]/vox[1]`), `id`, `n
 ## Limits
 
 - **It edits files, not the open editor.** Reload the level to see changes. If you save an older copy in the editor, it overwrites them.
+- The live link works while a level runs, not in the editor or while the game is paused. It finds objects by tag, by distance or by where you look, because entity names do not exist in the running game.
 - Lua is checked for syntax only, and only the first error in each file is reported.
 - Asset paths that a script builds at run time cannot be checked.
 - Moving an entity to another parent keeps its local position, so it can shift in the world.

@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.js";
-import { makeVox, put, sandbox } from "./helpers.js";
+import { fakeGame, makeVox, put, sandbox } from "./helpers.js";
 
 /** Set SERVER_ENTRY=plugin/server/index.mjs to test the plugin bundle instead of the build. */
 const entry = path.resolve(process.env.SERVER_ENTRY ?? "dist/index.js");
@@ -48,7 +48,7 @@ async function connect(env: Record<string, string>) {
 }
 
 beforeAll(async () => {
-  client = await connect({ TEARDOWN_MODS_DIR: c.modsDir, TEARDOWN_GAME_DIR: c.gameDir!, TEARDOWN_WORKSHOP_DIR: c.workshopDir!, TEARDOWN_BACKUP_DIR: c.backupDir });
+  client = await connect({ TEARDOWN_MODS_DIR: c.modsDir, TEARDOWN_GAME_DIR: c.gameDir!, TEARDOWN_WORKSHOP_DIR: c.workshopDir!, TEARDOWN_BACKUP_DIR: c.backupDir, TEARDOWN_SAVEGAME: c.savegame, TEARDOWN_LIVE_TIMEOUT_MS: "700" });
 });
 afterAll(() => client?.close());
 
@@ -185,6 +185,33 @@ describe("server over stdio", () => {
     const closed = new Promise((r) => p.on("exit", r));
     p.stdin.end();
     expect(await closed).toBe(0);
+  });
+
+  it("changes a running level", async () => {
+    put(c.modsDir, `${mod}/prefab/two.xml`, '<prefab version="2.3.0"><voxbox size="1 1 1"/><voxbox size="1 1 1"/></prefab>');
+    expect(await ok("live_status")).toMatchObject({ connected: false, companion_mod: "missing" });
+    await fails("live_find", {}, /live_setup/);
+    expect((await ok("live_setup")).state).toBe("installed");
+    expect(await ok("live_status")).toMatchObject({ connected: false, companion_mod: "current" });
+    const stop = fakeGame(c, ({ token, ...args }) => ({ args }));
+    try {
+      expect((await ok("live_status")).connected).toBe(true);
+      expect((await ok("live_find", { tag: "door" })).args).toEqual({ op: "find", tag: "door", limit: "20" });
+      expect((await ok("live_find", { looking_at: true })).args.look).toBe("1");
+      expect((await ok("live_spawn", { xml: '<voxbox size="1 1 1"/>', pos: [1, 2, 3] })).args).toMatchObject({ pos: "1.0000,2.0000,3.0000", src: expect.stringMatching(/^MOD\/live\/body_/) });
+      const prefab = await ok("live_spawn", { mod, file: "prefab/two.xml" });
+      expect(prefab.args.src).toBe("local-my-100%-mod:prefab/two.xml");
+      expect(prefab.warning).toMatch(/1 were left out/);
+      expect((await ok("live_move", { id: "1:5", move_by: [0, 1, 0] })).args).toEqual({ op: "move", id: "1:5", by: "0.0000,1.0000,0.0000" });
+      expect((await ok("live_delete", { tag: "door", all: true })).args).toEqual({ op: "delete", tag: "door", all: "1" });
+      await fails("live_delete", {}, /either id or tag/);
+      await fails("live_move", { id: "1:5" }, /Give pos/);
+      await fails("live_move", { tag: "a", all: true, pos: [0, 0, 0] }, /same place/);
+      await fails("live_spawn", { xml: '<vox file="MOD/vox/a.vox"/>' }, /MOD\/ paths/);
+      await fails("live_spawn", { mod, file: "main.xml" }, /not a prefab/);
+    } finally {
+      stop();
+    }
   });
 
   it("exercised every tool", async () => {

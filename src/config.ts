@@ -10,6 +10,9 @@ export interface Config {
   workshopDir: string | null;
   backupDir: string;
   maxBackups: number;
+  /** Where the game keeps saved data. Only read, to receive replies from a running level. */
+  savegame: string;
+  liveTimeoutMs: number;
 }
 
 const APP_ID = "1167630";
@@ -55,5 +58,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       : (libs.map((l) => path.join(l, "steamapps", "workshop", "content", APP_ID)).find(isDir) ?? null),
     backupDir: path.resolve(env.TEARDOWN_BACKUP_DIR || path.join(home, ".teardown-mcp", "backups")),
     maxBackups: 20,
+    savegame: path.resolve(env.TEARDOWN_SAVEGAME || path.join(env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "Teardown", "savegame.xml")),
+    liveTimeoutMs: Number(env.TEARDOWN_LIVE_TIMEOUT_MS) || 6000,
   };
 }

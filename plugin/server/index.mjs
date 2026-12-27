@@ -13,9 +13,9 @@ var __commonJS = (cb, mod) => function __require() {
     throw mod = 0, e;
   }
 };
-var __export = (target, all) => {
+var __export = (target2, all) => {
   for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
+    __defProp(target2, name, { get: all[name], enumerable: true });
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -25,12 +25,12 @@ var __copyProps = (to, from, except, desc) => {
   }
   return to;
 };
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+var __toESM = (mod, isNodeMode, target2) => (target2 = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
   // If the importer is in node compatibility mode or this is not an ESM
   // file that has been converted to a CommonJS file using a Babel-
   // compatible transform (i.e. "__esModule" has not been set), then set
   // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target2, "default", { value: mod, enumerable: true }) : target2,
   mod
 ));
 
@@ -1210,17 +1210,17 @@ var require_luaparse = __commonJS({
         }
         this.scopes.pop();
       };
-      FullFlowContext.prototype.addGoto = function(target, token2) {
+      FullFlowContext.prototype.addGoto = function(target2, token2) {
         var localCounts = [];
         for (var i = 0; i < this.scopes.length; ++i) {
           var scope = this.scopes[i];
           localCounts.push(scope.locals.length);
-          if (Object.prototype.hasOwnProperty.call(scope.labels, target))
+          if (Object.prototype.hasOwnProperty.call(scope.labels, target2))
             return;
         }
         this.pendingGotos.push({
           maxDepth: this.scopes.length,
-          target,
+          target: target2,
           token: token2,
           localCounts
         });
@@ -2019,10 +2019,10 @@ var __copyProps2 = (to, from, except, desc) => {
   }
   return to;
 };
-var __toESM2 = (mod, isNodeMode, target) => (target = mod != null ? __create2(__getProtoOf2(mod)) : {}, __copyProps2(isNodeMode || !mod || !mod.__esModule ? __defProp2(target, "default", {
+var __toESM2 = (mod, isNodeMode, target2) => (target2 = mod != null ? __create2(__getProtoOf2(mod)) : {}, __copyProps2(isNodeMode || !mod || !mod.__esModule ? __defProp2(target2, "default", {
   value: mod,
   enumerable: true
-}) : target, mod));
+}) : target2, mod));
 
 // node_modules/@modelcontextprotocol/server/dist/dialects-DUu5i6nd.mjs
 var DRAFT_2020_12_URIS = /* @__PURE__ */ new Set(["https://json-schema.org/draft/2020-12/schema", "http://json-schema.org/draft/2020-12/schema"]);
@@ -2209,8 +2209,8 @@ function defineLazy(object2, key, getter) {
 function objectClone(obj) {
   return Object.create(Object.getPrototypeOf(obj), Object.getOwnPropertyDescriptors(obj));
 }
-function assignProp(target, prop, value) {
-  Object.defineProperty(target, prop, {
+function assignProp(target2, prop, value) {
+  Object.defineProperty(target2, prop, {
     value,
     writable: true,
     enumerable: true,
@@ -2224,8 +2224,8 @@ function rawShape(def) {
 function sourceShape(schema) {
   return rawShape(schema._zod.def) ?? schema._zod.def.shape;
 }
-function deferProp(target, key, getter) {
-  Object.defineProperty(target, key, {
+function deferProp(target2, key, getter) {
+  Object.defineProperty(target2, key, {
     get() {
       const value = getter();
       assignProp(this, key, value);
@@ -2235,36 +2235,36 @@ function deferProp(target, key, getter) {
     configurable: true
   });
 }
-function putProp(target, key, value) {
-  if (key in target)
-    assignProp(target, key, value);
+function putProp(target2, key, value) {
+  if (key in target2)
+    assignProp(target2, key, value);
   else
-    target[key] = value;
+    target2[key] = value;
 }
-function mirrorShape(target, source, keys, wrap) {
+function mirrorShape(target2, source, keys, wrap) {
   const raw = sourceShape(source);
   for (const key of keys) {
     const desc = Object.getOwnPropertyDescriptor(raw, key);
     if (!desc.enumerable)
       continue;
     if (desc.get) {
-      deferProp(target, key, () => {
+      deferProp(target2, key, () => {
         const value = source._zod.def.shape[key];
         return wrap ? wrap(value, key) : value;
       });
     } else
-      putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
+      putProp(target2, key, wrap ? wrap(desc.value, key) : desc.value);
   }
 }
-function mirrorProps(target, source) {
+function mirrorProps(target2, source) {
   for (const key of Reflect.ownKeys(source)) {
     const desc = Object.getOwnPropertyDescriptor(source, key);
     if (!desc.enumerable)
       continue;
     if (desc.get)
-      deferProp(target, key, () => source[key]);
+      deferProp(target2, key, () => source[key]);
     else
-      putProp(target, key, desc.value);
+      putProp(target2, key, desc.value);
   }
 }
 function mergeDefs(...defs) {
@@ -2278,10 +2278,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path7) {
-  if (!path7)
+function getElementAtPath(obj, path8) {
+  if (!path8)
     return obj;
-  return path7.reduce((acc, key) => acc?.[key], obj);
+  return path8.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -2443,35 +2443,35 @@ function normalizeParams(_params) {
   return params;
 }
 function createTransparentProxy(getter) {
-  let target;
+  let target2;
   return new Proxy({}, {
     get(_, prop, receiver) {
-      target ?? (target = getter());
-      return Reflect.get(target, prop, receiver);
+      target2 ?? (target2 = getter());
+      return Reflect.get(target2, prop, receiver);
     },
     set(_, prop, value, receiver) {
-      target ?? (target = getter());
-      return Reflect.set(target, prop, value, receiver);
+      target2 ?? (target2 = getter());
+      return Reflect.set(target2, prop, value, receiver);
     },
     has(_, prop) {
-      target ?? (target = getter());
-      return Reflect.has(target, prop);
+      target2 ?? (target2 = getter());
+      return Reflect.has(target2, prop);
     },
     deleteProperty(_, prop) {
-      target ?? (target = getter());
-      return Reflect.deleteProperty(target, prop);
+      target2 ?? (target2 = getter());
+      return Reflect.deleteProperty(target2, prop);
     },
     ownKeys(_) {
-      target ?? (target = getter());
-      return Reflect.ownKeys(target);
+      target2 ?? (target2 = getter());
+      return Reflect.ownKeys(target2);
     },
     getOwnPropertyDescriptor(_, prop) {
-      target ?? (target = getter());
-      return Reflect.getOwnPropertyDescriptor(target, prop);
+      target2 ?? (target2 = getter());
+      return Reflect.getOwnPropertyDescriptor(target2, prop);
     },
     defineProperty(_, prop, descriptor) {
-      target ?? (target = getter());
-      return Reflect.defineProperty(target, prop, descriptor);
+      target2 ?? (target2 = getter());
+      return Reflect.defineProperty(target2, prop, descriptor);
     }
   });
 }
@@ -2621,11 +2621,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path7, issues) {
+function prefixIssues(path8, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path7);
+    iss.path.unshift(path8);
     return iss;
   });
 }
@@ -2951,10 +2951,10 @@ function $constructor(name, initializer3, proto, params) {
       let up = own2;
       while (up && up !== ctorProto)
         up = Object.getPrototypeOf(up);
-      const target = up ?? own2;
-      if (!initialized.has(target)) {
-        initialized.add(target);
-        members(target, protoMembers);
+      const target2 = up ?? own2;
+      if (!initialized.has(target2)) {
+        initialized.add(target2);
+        members(target2, protoMembers);
       }
     }
     const proto2 = _.prototype;
@@ -3083,16 +3083,16 @@ function flattenError(error2, mapper = (issue2) => issue2.message) {
 }
 function formatError(error2, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error3, path7 = []) => {
+  const processError = (error3, path8 = []) => {
     for (const issue2 of error3.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path7, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path8, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path7, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path8, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path7, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path8, ...issue2.path]);
       } else {
-        const fullpath = [...path7, ...issue2.path];
+        const fullpath = [...path8, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -6485,26 +6485,26 @@ function _check(fn, params) {
 }
 
 // node_modules/zod/v4/core/to-json-schema.js
-function assignProps(target, ...sources) {
+function assignProps(target2, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
       if (Object.prototype.propertyIsEnumerable.call(source, key)) {
-        assignProp(target, key, source[key]);
+        assignProp(target2, key, source[key]);
       }
     }
   }
-  return target;
+  return target2;
 }
 function initializeContext(params) {
-  let target = params?.target ?? "draft-2020-12";
-  if (target === "draft-4")
-    target = "draft-04";
-  if (target === "draft-7")
-    target = "draft-07";
+  let target2 = params?.target ?? "draft-2020-12";
+  if (target2 === "draft-4")
+    target2 = "draft-04";
+  if (target2 === "draft-7")
+    target2 = "draft-07";
   return {
     processors: params.processors ?? {},
     metadataRegistry: params?.metadata ?? globalRegistry,
-    target,
+    target: target2,
     unrepresentable: params?.unrepresentable ?? "throw",
     override: params?.override ?? (() => {
     }),
@@ -7007,8 +7007,8 @@ var createToJSONSchemaMethod = (schema, processors = {}) => (params) => {
   return finalize(ctx, schema);
 };
 var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) => {
-  const { libraryOptions, target } = params ?? {};
-  const ctx = initializeContext({ ...libraryOptions ?? {}, target, io, processors });
+  const { libraryOptions, target: target2 } = params ?? {};
+  const ctx = initializeContext({ ...libraryOptions ?? {}, target: target2, io, processors });
   processSchema(schema, ctx);
   extractDefs(ctx, schema);
   return finalize(ctx, schema);
@@ -7904,8 +7904,8 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
   catch(params) {
     return _catch(this, params);
   },
-  pipe(target) {
-    return pipe(this, target);
+  pipe(target2) {
+    return pipe(this, target2);
   },
   readonly() {
     return readonly(this);
@@ -10119,8 +10119,8 @@ var NoopContextManager = class {
   with(_context, fn, thisArg, ...args) {
     return fn.call(thisArg, ...args);
   }
-  bind(_context, target) {
-    return target;
+  bind(_context, target2) {
+    return target2;
   }
   enable() {
     return this;
@@ -10175,8 +10175,8 @@ var ContextAPI = class _ContextAPI {
    * @param context context to bind to the event emitter or function. Defaults to the currently active context
    * @param target function or event emitter to bind
    */
-  bind(context2, target) {
-    return this._getContextManager().bind(context2, target);
+  bind(context2, target2) {
+    return this._getContextManager().bind(context2, target2);
   }
   _getContextManager() {
     return getGlobal(API_NAME2) || NOOP_CONTEXT_MANAGER;
@@ -13421,9 +13421,9 @@ var rev2026Codec = {
     });
     const parsed = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(meta2);
     if (!parsed.success) for (const issue2 of parsed.error.issues) {
-      const path7 = issue2.path.map(String);
-      const key = path7.length > 0 ? path7.join(".") : "_meta";
-      if (path7.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
+      const path8 = issue2.path.map(String);
+      const key = path8.length > 0 ? path8.join(".") : "_meta";
+      if (path8.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
       issues.push({
         key,
         problem: issue2.message
@@ -13638,8 +13638,8 @@ function uniqueExtensionIds(extensions) {
   }
   return ids;
 }
-function requireExtension(side, installed, extension, required2) {
-  if (!installed.has(required2)) throw new Error(`Extension "${extension}" requires the "${required2}" extension, which this ${side} does not install`);
+function requireExtension(side, installed2, extension, required2) {
+  if (!installed2.has(required2)) throw new Error(`Extension "${extension}" requires the "${required2}" extension, which this ${side} does not install`);
 }
 function setExtensionRequestHandler(protocol, extension, name, schemas, handler) {
   if (isSpecNotificationMethod(name)) throw new Error(`Extension "${extension}" cannot register "${name}": it is a core notification`);
@@ -13673,17 +13673,17 @@ function scanXMcpHeaderDeclarations(inputSchema) {
   const declarations = [];
   const seenLower = /* @__PURE__ */ new Map();
   let numberFault;
-  const visit = (node2, path7, reachable) => {
+  const visit = (node2, path8, reachable) => {
     if (node2 === null || typeof node2 !== "object") return void 0;
     const schema = node2;
     if (X_MCP_HEADER_KEY in schema) {
-      if (!reachable || path7.length === 0) return `${pathName(path7)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
+      if (!reachable || path8.length === 0) return `${pathName(path8)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
       const raw = schema[X_MCP_HEADER_KEY];
-      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path7)}: x-mcp-header MUST be a non-empty string`;
-      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path7)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
+      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path8)}: x-mcp-header MUST be a non-empty string`;
+      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path8)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
       const type = typeof schema.type === "string" ? schema.type : void 0;
       if (type === void 0 || !PERMITTED_X_MCP_HEADER_TYPES.has(type)) {
-        const fault$1 = `${pathName(path7)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
+        const fault$1 = `${pathName(path8)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
         if (type !== "number") return fault$1;
         numberFault ??= fault$1;
       }
@@ -13692,14 +13692,14 @@ function scanXMcpHeaderDeclarations(inputSchema) {
       if (prior !== void 0) return `x-mcp-header '${raw}' is not case-insensitively unique (also declared as '${prior}')`;
       seenLower.set(lower, raw);
       declarations.push({
-        path: path7,
+        path: path8,
         headerName: raw,
         type
       });
     }
     const properties = schema.properties;
     if (properties !== null && typeof properties === "object") for (const [key, child] of Object.entries(properties)) {
-      const fault$1 = visit(child, [...path7, key], reachable);
+      const fault$1 = visit(child, [...path8, key], reachable);
       if (fault$1 !== void 0) return fault$1;
     }
     for (const k of NON_REACHABLE_SUBSCHEMA_KEYWORDS) {
@@ -13707,7 +13707,7 @@ function scanXMcpHeaderDeclarations(inputSchema) {
       if (sub === void 0) continue;
       const branches = Array.isArray(sub) ? sub : sub !== null && typeof sub === "object" && OBJECT_VALUED_SUBSCHEMA_KEYWORDS.has(k) ? Object.values(sub) : [sub];
       for (const branch of branches) {
-        const fault$1 = visit(branch, [...path7, `<${k}>`], false);
+        const fault$1 = visit(branch, [...path8, `<${k}>`], false);
         if (fault$1 !== void 0) return fault$1;
       }
     }
@@ -13752,8 +13752,8 @@ var OBJECT_VALUED_SUBSCHEMA_KEYWORDS = /* @__PURE__ */ new Set([
   "$defs",
   "definitions"
 ]);
-function pathName(path7) {
-  return path7.length === 0 ? "<root>" : path7.join(".");
+function pathName(path8) {
+  return path8.length === 0 ? "<root>" : path8.join(".");
 }
 var HEADER_MISMATCH_ERROR_CODE = -32020;
 var LADDER_ERROR_HTTP_STATUS = {
@@ -15192,17 +15192,17 @@ function guardLogger(logger) {
     debug: (...args) => console.debug(...args),
     warn: (...args) => console.warn(...args)
   };
-  const target = logger;
+  const target2 = logger;
   return {
     debug: (...args) => {
       try {
-        target.debug?.(...args);
+        target2.debug?.(...args);
       } catch {
       }
     },
     warn: (...args) => {
       try {
-        target.warn?.(...args);
+        target2.warn?.(...args);
       } catch {
       }
     }
@@ -15342,7 +15342,7 @@ function openTelemetryInstrumentation(scopeName) {
     return durations[side];
   };
   const extract = (ctx, carrier) => propagation.extract(ctx, carrier, metaGetter);
-  const finish = (span, side, method, target, metricAttributes, outcome, started) => {
+  const finish = (span, side, method, target2, metricAttributes, outcome, started) => {
     let errorType;
     switch (outcome.type) {
       case "result":
@@ -15390,7 +15390,7 @@ function openTelemetryInstrumentation(scopeName) {
       span.setAttribute("error.type", errorType);
       metricAttributes["error.type"] ??= errorType;
     }
-    if (side === "server" && target !== void 0 && !recognisedTarget(outcome)) {
+    if (side === "server" && target2 !== void 0 && !recognisedTarget(outcome)) {
       span.updateName(method);
       delete metricAttributes["gen_ai.tool.name"];
       delete metricAttributes["gen_ai.prompt.name"];
@@ -15401,10 +15401,10 @@ function openTelemetryInstrumentation(scopeName) {
   return {
     send(operation) {
       if (SKIPPED_METHODS.has(operation.method)) return;
-      const target = targetOf(operation);
-      const attributes = startAttributes(operation, operation.method, target, "client");
+      const target2 = targetOf(operation);
+      const attributes = startAttributes(operation, operation.method, target2, "client");
       const parent = extract(context.active(), operation.carrier);
-      const span = tracer().startSpan(spanName(operation.method, target), {
+      const span = tracer().startSpan(spanName(operation.method, target2), {
         kind: SpanKind.CLIENT,
         attributes
       }, parent);
@@ -15416,14 +15416,14 @@ function openTelemetryInstrumentation(scopeName) {
       const started = performance.now();
       return {
         run: (fn) => context.with(spanContext, fn),
-        end: (outcome) => finish(span, "client", operation.method, target, metricAttributes, outcome, started)
+        end: (outcome) => finish(span, "client", operation.method, target2, metricAttributes, outcome, started)
       };
     },
     receive(operation) {
       if (SKIPPED_METHODS.has(operation.method)) return;
       const method = operation.knownMethod ? operation.method : "_OTHER";
-      const target = operation.knownMethod ? targetOf(operation) : void 0;
-      const attributes = startAttributes(operation, method, target, "server");
+      const target2 = operation.knownMethod ? targetOf(operation) : void 0;
+      const attributes = startAttributes(operation, method, target2, "server");
       if (operation.httpRequest !== void 0) {
         attributes["network.protocol.name"] = "http";
         attributes["network.transport"] = "tcp";
@@ -15433,7 +15433,7 @@ function openTelemetryInstrumentation(scopeName) {
       const ambient = trace.getSpanContext(active);
       const remote = trace.getSpanContext(parent);
       const links = remote !== void 0 && remote !== ambient && isSpanContextValid(remote) && ambient !== void 0 && isSpanContextValid(ambient) ? [{ context: ambient }] : [];
-      const span = tracer().startSpan(spanName(method, target), {
+      const span = tracer().startSpan(spanName(method, target2), {
         kind: SpanKind.SERVER,
         attributes,
         links
@@ -15443,7 +15443,7 @@ function openTelemetryInstrumentation(scopeName) {
       const started = performance.now();
       return {
         run: (fn) => context.with(spanContext, fn),
-        end: (outcome) => finish(span, "server", method, target, metricAttributes, outcome, started)
+        end: (outcome) => finish(span, "server", method, target2, metricAttributes, outcome, started)
       };
     }
   };
@@ -15453,10 +15453,10 @@ function targetOf(operation) {
   const name = operation.params?.name;
   return typeof name === "string" ? name : void 0;
 }
-function spanName(method, target) {
-  return target === void 0 ? method : `${method} ${target}`;
+function spanName(method, target2) {
+  return target2 === void 0 ? method : `${method} ${target2}`;
 }
-function startAttributes(operation, method, target, side) {
+function startAttributes(operation, method, target2, side) {
   const attributes = { "mcp.method.name": method };
   if (operation.id !== void 0) attributes["jsonrpc.request.id"] = String(operation.id);
   const requested = operation.method === "initialize" ? operation.params?.protocolVersion : void 0;
@@ -15466,9 +15466,9 @@ function startAttributes(operation, method, target, side) {
   if (operation.sessionId !== void 0) attributes["mcp.session.id"] = operation.sessionId;
   if (method === "tools/call") {
     attributes["gen_ai.operation.name"] = "execute_tool";
-    if (target !== void 0) attributes["gen_ai.tool.name"] = target;
+    if (target2 !== void 0) attributes["gen_ai.tool.name"] = target2;
   }
-  if (method === "prompts/get" && target !== void 0) attributes["gen_ai.prompt.name"] = target;
+  if (method === "prompts/get" && target2 !== void 0) attributes["gen_ai.prompt.name"] = target2;
   if (RESOURCE_URI_METHODS.has(method)) {
     const uri = operation.params?.uri;
     if (typeof uri === "string") attributes["mcp.resource.uri"] = uri;
@@ -18950,8 +18950,8 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     for (let i = 0; i < str.length; i++) if (str[i] === token) ind++;
     return ind;
   }
-  function removeDotSegments(path7) {
-    let input = path7;
+  function removeDotSegments(path8) {
+    let input = path8;
     const output = [];
     let nextSlash = -1;
     let len = 0;
@@ -19018,9 +19018,9 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     }
     return output.join("");
   }
-  function removeDotSegmentsRelative(path7) {
-    if (path7 === "" || path7[0] === "/") return removeDotSegments(path7);
-    const segments2 = path7.split("/");
+  function removeDotSegmentsRelative(path8) {
+    if (path8 === "" || path8[0] === "/") return removeDotSegments(path8);
+    const segments2 = path8.split("/");
     const last = segments2.length - 1;
     const output = [];
     let trailingDirectory = false;
@@ -19308,8 +19308,8 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     }
     if (wsComponent.resourceName) {
       const queryIndex = wsComponent.resourceName.indexOf("?");
-      const path7 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-      wsComponent.path = path7 && path7 !== "/" ? path7 : void 0;
+      const path8 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+      wsComponent.path = path8 && path8 !== "/" ? path8 : void 0;
       wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
       wsComponent.resourceName = void 0;
     }
@@ -19445,50 +19445,50 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     return serialize2(resolved, schemelessOptions);
   }
   function resolveComponent(base2, relative, options, skipNormalization) {
-    const target = {};
+    const target2 = {};
     if (!skipNormalization) {
       base2 = parse2(serialize2(base2, options), options);
       relative = parse2(serialize2(relative, options), options);
     }
     options = options || {};
     if (!options.tolerant && relative.scheme) {
-      target.scheme = relative.scheme;
-      target.userinfo = relative.userinfo;
-      target.host = relative.host;
-      target.port = relative.port;
-      target.path = removeDotSegments(relative.path || "");
-      target.query = relative.query;
+      target2.scheme = relative.scheme;
+      target2.userinfo = relative.userinfo;
+      target2.host = relative.host;
+      target2.port = relative.port;
+      target2.path = removeDotSegments(relative.path || "");
+      target2.query = relative.query;
     } else {
       if (relative.userinfo !== void 0 || relative.host !== void 0 || relative.port !== void 0) {
-        target.userinfo = relative.userinfo;
-        target.host = relative.host;
-        target.port = relative.port;
-        target.path = removeDotSegments(relative.path || "");
-        target.query = relative.query;
+        target2.userinfo = relative.userinfo;
+        target2.host = relative.host;
+        target2.port = relative.port;
+        target2.path = removeDotSegments(relative.path || "");
+        target2.query = relative.query;
       } else {
         if (!relative.path) {
-          target.path = base2.path;
-          if (relative.query !== void 0) target.query = relative.query;
-          else target.query = base2.query;
+          target2.path = base2.path;
+          if (relative.query !== void 0) target2.query = relative.query;
+          else target2.query = base2.query;
         } else {
-          if (relative.path[0] === "/") target.path = removeDotSegments(relative.path);
+          if (relative.path[0] === "/") target2.path = removeDotSegments(relative.path);
           else {
             const baseHasAuthority = base2.userinfo !== void 0 || base2.host !== void 0 || base2.port !== void 0;
-            if (baseHasAuthority && !base2.path) target.path = "/" + relative.path;
-            else if (!base2.path) target.path = relative.path;
-            else target.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
-            target.path = base2.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
+            if (baseHasAuthority && !base2.path) target2.path = "/" + relative.path;
+            else if (!base2.path) target2.path = relative.path;
+            else target2.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
+            target2.path = base2.scheme === void 0 && !baseHasAuthority && target2.path[0] !== "/" ? removeDotSegmentsRelative(target2.path) : removeDotSegments(target2.path);
           }
-          target.query = relative.query;
+          target2.query = relative.query;
         }
-        target.userinfo = base2.userinfo;
-        target.host = base2.host;
-        target.port = base2.port;
+        target2.userinfo = base2.userinfo;
+        target2.host = base2.host;
+        target2.port = base2.port;
       }
-      target.scheme = base2.scheme;
+      target2.scheme = base2.scheme;
     }
-    target.fragment = relative.fragment;
-    return target;
+    target2.fragment = relative.fragment;
+    return target2;
   }
   function equal(uriA, uriB, options) {
     const normalizedA = normalizeComparableURI(uriA, options);
@@ -23432,11 +23432,11 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     if (!f) throw new Error(`Unknown format "${name}"`);
     return f;
   };
-  function addFormats2(ajv, list, fs8, exportName) {
+  function addFormats2(ajv, list, fs9, exportName) {
     var _a3;
     var _b;
     (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 || (_b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`);
-    for (const f of list) ajv.addFormat(f, fs8[f]);
+    for (const f of list) ajv.addFormat(f, fs9[f]);
   }
   module.exports = exports = formatsPlugin;
   Object.defineProperty(exports, "__esModule", { value: true });
@@ -23528,9 +23528,9 @@ function getCompleter(schema) {
 }
 function installServerExtensions(mcp, extensions) {
   const server = mcp.server;
-  installExtensions(server, extensions, server.getCapabilities(), (capabilities) => server.registerCapabilities(capabilities), (id, installed) => contextFor(mcp, id, installed));
+  installExtensions(server, extensions, server.getCapabilities(), (capabilities) => server.registerCapabilities(capabilities), (id, installed2) => contextFor(mcp, id, installed2));
 }
-function contextFor(mcp, id, installed) {
+function contextFor(mcp, id, installed2) {
   const server = mcp.server;
   return {
     mcp,
@@ -23538,7 +23538,7 @@ function contextFor(mcp, id, installed) {
       writeExtensionCapability(server, id, settings, (capabilities) => server.registerCapabilities(capabilities));
     },
     require(extensionId) {
-      requireExtension("server", installed, id, extensionId);
+      requireExtension("server", installed2, id, extensionId);
     },
     use(method, middleware) {
       useAsExtension(server, method, middleware);
@@ -25664,14 +25664,14 @@ function serveStdio(factory, options = {}) {
       }
     }
   };
-  const queue = [];
+  const queue2 = [];
   let pumping = false;
   const pump = async () => {
     if (pumping) return;
     pumping = true;
     try {
-      while (queue.length > 0) {
-        const message = queue.shift();
+      while (queue2.length > 0) {
+        const message = queue2.shift();
         try {
           await processMessage(message);
         } catch (error2) {
@@ -25693,7 +25693,7 @@ function serveStdio(factory, options = {}) {
     await wire.close().catch((error2) => reportError(toError(error2)));
   };
   wire.onmessage = (message) => {
-    queue.push(message);
+    queue2.push(message);
     pump();
   };
   wire.onerror = (error2) => {
@@ -25758,7 +25758,9 @@ function loadConfig(env = process.env) {
     gameDir: env.TEARDOWN_GAME_DIR ? path.resolve(env.TEARDOWN_GAME_DIR) : libs.map((l) => path.join(l, "steamapps", "common", "Teardown")).find(isDir) ?? null,
     workshopDir: env.TEARDOWN_WORKSHOP_DIR ? path.resolve(env.TEARDOWN_WORKSHOP_DIR) : libs.map((l) => path.join(l, "steamapps", "workshop", "content", APP_ID)).find(isDir) ?? null,
     backupDir: path.resolve(env.TEARDOWN_BACKUP_DIR || path.join(home, ".teardown-mcp", "backups")),
-    maxBackups: 20
+    maxBackups: 20,
+    savegame: path.resolve(env.TEARDOWN_SAVEGAME || path.join(env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "Teardown", "savegame.xml")),
+    liveTimeoutMs: Number(env.TEARDOWN_LIVE_TIMEOUT_MS) || 6e3
   };
 }
 
@@ -26293,17 +26295,17 @@ function pathOf(el) {
   const same2 = el.parent.elements.filter((e) => e.tag === el.tag);
   return `${pathOf(el.parent)}/${el.tag}[${same2.indexOf(el) + 1}]`;
 }
-function resolvePath(doc, path7) {
-  const [first, ...rest] = path7.split("/").filter(Boolean);
-  if (first?.replace(/\[1\]$/, "") !== doc.root.tag) throw new ToolError(`Path "${path7}" must start with "${doc.root.tag}", the root element of this file.`);
+function resolvePath(doc, path8) {
+  const [first, ...rest] = path8.split("/").filter(Boolean);
+  if (first?.replace(/\[1\]$/, "") !== doc.root.tag) throw new ToolError(`Path "${path8}" must start with "${doc.root.tag}", the root element of this file.`);
   let el = doc.root;
   for (const part of rest) {
     const m = /^([\w:.\-]+)(?:\[(\d+)\])?$/.exec(part);
-    if (!m) throw new ToolError(`"${part}" in path "${path7}" should look like "group[2]".`);
+    if (!m) throw new ToolError(`"${part}" in path "${path8}" should look like "group[2]".`);
     const same2 = el.elements.filter((e) => e.tag === m[1]);
-    if (!m[2] && same2.length > 1) throw new ToolError(`"${part}" in path "${path7}" matches ${same2.length} elements. Add a number, such as ${part}[1].`);
+    if (!m[2] && same2.length > 1) throw new ToolError(`"${part}" in path "${path8}" matches ${same2.length} elements. Add a number, such as ${part}[1].`);
     const next = same2[Number(m[2] ?? 1) - 1];
-    if (!next) throw new ToolError(`Nothing at "${path7}": ${pathOf(el)} has ${same2.length} <${m[1]}> children.`);
+    if (!next) throw new ToolError(`Nothing at "${path8}": ${pathOf(el)} has ${same2.length} <${m[1]}> children.`);
     el = next;
   }
   return el;
@@ -26388,9 +26390,9 @@ function defineTool(server, name, config3, run) {
   server.registerTool(
     name,
     { title: config3.title, description: config3.description, inputSchema: strictObject(config3.input), annotations: config3.annotations },
-    (args) => {
+    async (args) => {
       try {
-        const result = run(args);
+        const result = await run(args);
         const blocks = result instanceof Document ? [JSON.stringify(result.header), result.text] : [JSON.stringify(result, null, 1)];
         return { content: blocks.map((text2) => ({ type: "text", text: text2 })) };
       } catch (e) {
@@ -26521,8 +26523,8 @@ function checkLua(source) {
       locations: true,
       onCreateNode(node2) {
         if (node2.type !== "StringLiteral") return;
-        const path7 = node2.raw.replace(/^(["']|\[=*\[)|(["']|\]=*\])$/g, "");
-        if (ASSET_PATH.test(path7) && !path7.includes("%")) result.assets.push({ line: node2.loc.start.line, path: path7 });
+        const path8 = node2.raw.replace(/^(["']|\[=*\[)|(["']|\]=*\])$/g, "");
+        if (ASSET_PATH.test(path8) && !path8.includes("%")) result.assets.push({ line: node2.loc.start.line, path: path8 });
       }
     });
   } catch (e) {
@@ -26729,12 +26731,12 @@ function collectReferences(mod) {
 var same = (a, b) => a.toLowerCase() === b.toLowerCase();
 function findAssetUsage(config3, mod, asset) {
   const resolver = new Resolver(config3, mod);
-  const target = resolver.asset(asset, { file: "main.xml" });
+  const target2 = resolver.asset(asset, { file: "main.xml" });
   return collectReferences(mod).filter((r) => {
     if (same(r.value, asset)) return true;
-    if (target.status !== "ok") return false;
+    if (target2.status !== "ok") return false;
     const found = resolver.asset(r.value, r);
-    return found.status === "ok" && same(found.abs, target.abs);
+    return found.status === "ok" && same(found.abs, target2.abs);
   });
 }
 function listVoxAssets(config3, mod) {
@@ -27025,8 +27027,8 @@ function modType(mod) {
   return fs5.existsSync(path5.join(mod.root, "main.xml")) ? "content" : "global";
 }
 function validateMod(config3, mod, only) {
-  const files = walkMod(mod);
-  const has = (rel) => files.some((f) => f.rel.toLowerCase() === rel);
+  const files2 = walkMod(mod);
+  const has = (rel) => files2.some((f) => f.rel.toLowerCase() === rel);
   const issues = [];
   const add = (severity, code, file, message, line) => issues.push({ severity, code, file, ...line ? { line } : {}, message });
   const read = (rel) => {
@@ -27080,7 +27082,7 @@ function validateMod(config3, mod, only) {
   let scenes = 0;
   let scripts = 0;
   let voxes = 0;
-  for (const { rel } of files) {
+  for (const { rel } of files2) {
     const lower = rel.toLowerCase();
     if (lower.endsWith(".xml")) {
       scenes++;
@@ -27207,9 +27209,9 @@ function registerModTools(server, ctx) {
       throw e;
     }
     const mod = resolveMod(config3, name);
-    const files = { "info.txt": info, ...type === "content" ? { "main.xml": MAIN_XML } : { "main.lua": MAIN_LUA } };
-    for (const [rel, text2] of Object.entries(files)) store.write(resolveInMod(mod, rel), text2);
-    return { mod: mod.id, folder: root, files: Object.keys(files) };
+    const files2 = { "info.txt": info, ...type === "content" ? { "main.xml": MAIN_XML } : { "main.lua": MAIN_LUA } };
+    for (const [rel, text2] of Object.entries(files2)) store.write(resolveInMod(mod, rel), text2);
+    return { mod: mod.id, folder: root, files: Object.keys(files2) };
   });
   defineTool(server, "scan_mod", {
     title: "List a mod's files",
@@ -27396,6 +27398,502 @@ function registerAssetTools(server, ctx) {
   });
 }
 
+// src/live-mod.ts
+var LINK_FOLDER = "Claude Live Link";
+var LINK_VERSION = 1;
+var LINK_INFO = `name = ${LINK_FOLDER}
+author = teardown-mcp
+description = Lets the Teardown MCP server change the running level. Created and updated by the server.
+tags = Tool
+version = 2
+`;
+var LINK_LUA = String.raw`#version 2
+-- Created by teardown-mcp. live_setup replaces this file.
+local LINK_VERSION = ${LINK_VERSION}
+local PREFIX = "savegame.mod."
+local nextId = 1
+local session = 0
+local wait = 0
+
+local function round(n)
+	return math.floor(n * 1000 + 0.5) / 1000
+end
+
+local ESCAPES = { ['"'] = '\\"', ["\\"] = "\\\\" }
+local function quote(s)
+	s = tostring(s):gsub('["\\]', ESCAPES)
+	return '"' .. s:gsub("%c", " ") .. '"'
+end
+
+-- Tables with items are lists, or objects when marked with obj().
+local OBJECT = {}
+local function obj(t)
+	return setmetatable(t, OBJECT)
+end
+local function encode(v)
+	if type(v) == "table" then
+		local out = {}
+		if getmetatable(v) == OBJECT then
+			for k, x in pairs(v) do out[#out + 1] = quote(k) .. ":" .. encode(x) end
+			return "{" .. table.concat(out, ",") .. "}"
+		end
+		for i = 1, #v do out[i] = encode(v[i]) end
+		return "[" .. table.concat(out, ",") .. "]"
+	elseif type(v) == "number" then
+		if v ~= v or v == math.huge or v == -math.huge then return "null" end
+		return string.format("%.10g", round(v))
+	elseif type(v) == "boolean" then
+		return tostring(v)
+	end
+	return quote(v)
+end
+
+local function vec(v)
+	return { v[1], v[2], v[3] }
+end
+
+local function parseVec(s)
+	if not s then return nil end
+	local x, y, z = s:match("^([^,]+),([^,]+),([^,]+)$")
+	return Vec(tonumber(x), tonumber(y), tonumber(z))
+end
+
+-- What gets moved or deleted: a whole body, or a single shape when it belongs to the static world body.
+local function targetOf(shape)
+	local body = GetShapeBody(shape)
+	if body == 0 or body == GetWorldBody() then return shape end
+	return body
+end
+
+local function isBody(h)
+	return GetEntityType(h) == "body"
+end
+
+local function isCharacter(h)
+	return GetBodyAnimator(isBody(h) and h or GetShapeBody(h)) ~= 0
+end
+
+local function describe(h)
+	local lo, hi, t
+	if isBody(h) then
+		lo, hi = GetBodyBounds(h)
+		t = GetBodyTransform(h)
+	else
+		lo, hi = GetShapeBounds(h)
+		t = GetShapeWorldTransform(h)
+	end
+	local tags = {}
+	for _, tag in ipairs(ListTags(h)) do
+		local value = GetTagValue(h, tag)
+		tags[#tags + 1] = value ~= "" and (tag .. "=" .. value) or tag
+	end
+	local x, y, z = GetQuatEuler(t.rot)
+	local center = VecLerp(lo, hi, 0.5)
+	return obj({
+		id = session .. ":" .. h,
+		type = GetEntityType(h),
+		dynamic = isBody(h) and IsBodyDynamic(h),
+		tags = tags,
+		pos = vec(t.pos),
+		rot = { x, y, z },
+		center = vec(center),
+		size = vec(VecSub(hi, lo)),
+		distance = VecLength(VecSub(center, GetPlayerTransform(0).pos)),
+	})
+end
+
+local function describeAll(handles)
+	local out = {}
+	for i = 1, #handles do out[i] = describe(handles[i]) end
+	return out
+end
+
+local function collect(shapes, bodies)
+	local seen, out = {}, {}
+	local function add(h)
+		if h ~= 0 and h ~= GetWorldBody() and not seen[h] and not isCharacter(h) then
+			seen[h] = true
+			out[#out + 1] = h
+		end
+	end
+	for i = 1, #shapes do add(targetOf(shapes[i])) end
+	for i = 1, #bodies do add(bodies[i]) end
+	return out
+end
+
+local function lookRay()
+	local eye = GetPlayerEyeTransform(0)
+	local dir = TransformToParentVec(eye, Vec(0, 0, -1))
+	QueryRejectPlayer(0)
+	local hit, dist, _, shape = QueryRaycast(eye.pos, dir, 200)
+	if not hit then return nil end
+	return VecAdd(eye.pos, VecScale(dir, dist)), shape
+end
+
+-- The objects a command points at, or nil and a reason.
+local function targets(a)
+	if a.id then
+		local s, h = a.id:match("^(%d+):(%d+)$")
+		if tonumber(s) ~= session then return nil, "That id is from before the level was started or restarted. Use live_find again." end
+		h = tonumber(h)
+		if not IsHandleValid(h) then return nil, "That object no longer exists. Use live_find again." end
+		return { h }
+	elseif a.tag then
+		local found = collect(FindShapes(a.tag, true), FindBodies(a.tag, true))
+		if #found == 0 then return nil, "Nothing in the running level has the tag '" .. a.tag .. "'." end
+		if #found > 1 and a.all ~= "1" then
+			return nil, #found .. " objects have the tag '" .. a.tag .. "'. Pick one by id with live_find, or set all."
+		end
+		return found
+	end
+	local _, shape = lookRay()
+	if not shape or shape == 0 then return nil, "The player is not looking at an object." end
+	return { targetOf(shape) }
+end
+
+local ops = {}
+
+function ops.ping()
+	return { level = GetString("game.levelpath"), player = vec(GetPlayerTransform(0).pos) }
+end
+
+function ops.find(a)
+	local found
+	if a.look == "1" then
+		local err
+		found, err = targets({})
+		if not found then return nil, err end
+	else
+		found = collect(FindShapes(a.tag or "", true), FindBodies(a.tag or "", true))
+	end
+	local list = describeAll(found)
+	table.sort(list, function(x, y) return x.distance < y.distance end)
+	local out = {}
+	for i = 1, math.min(#list, tonumber(a.limit)) do out[i] = list[i] end
+	return { total = #list, objects = out }
+end
+
+function ops.spawn(a)
+	local pos = parseVec(a.pos)
+	if not pos then
+		pos = lookRay()
+		if not pos then return nil, "The player is not looking at a surface. Give a position." end
+	end
+	local r = parseVec(a.rot) or Vec()
+	local made = Spawn(a.src, Transform(pos, QuatEuler(r[1], r[2], r[3])), true)
+	if #made == 0 then return nil, "The game spawned nothing. Check the XML and that its files exist." end
+	local shapes, bodies = {}, {}
+	for i = 1, #made do
+		local kind = GetEntityType(made[i])
+		if kind == "shape" then shapes[#shapes + 1] = made[i] elseif kind == "body" then bodies[#bodies + 1] = made[i] end
+	end
+	return { entities = #made, pos = vec(pos), objects = describeAll(collect(shapes, bodies)) }
+end
+
+function ops.move(a)
+	local list, err = targets(a)
+	if not list then return nil, err end
+	local pos, by, rot = parseVec(a.pos), parseVec(a.by), parseVec(a.rot)
+	for i = 1, #list do
+		local h = list[i]
+		local body = isBody(h)
+		local t = body and GetBodyTransform(h) or GetShapeWorldTransform(h)
+		if pos then t.pos = pos end
+		if by then t.pos = VecAdd(t.pos, by) end
+		if rot then t.rot = QuatEuler(rot[1], rot[2], rot[3]) end
+		if body then
+			SetBodyTransform(h, t)
+			if IsBodyDynamic(h) then
+				SetBodyVelocity(h, Vec())
+				SetBodyActive(h, true)
+			end
+		else
+			SetShapeLocalTransform(h, TransformToLocalTransform(GetBodyTransform(GetShapeBody(h)), t))
+		end
+	end
+	return { moved = #list, objects = describeAll(list) }
+end
+
+function ops.delete(a)
+	local list, err = targets(a)
+	if not list then return nil, err end
+	local gone = describeAll(list)
+	for i = 1, #list do Delete(list[i]) end
+	return { deleted = #list, objects = gone }
+end
+
+local function commandFile(id)
+	return "MOD/live/cmd_" .. id .. ".xml"
+end
+
+local function readCommand(id)
+	local e = Spawn(commandFile(id), Transform(), true)
+	local a = {}
+	if #e == 0 then return a end
+	for _, k in ipairs(ListTags(e[1])) do
+		a[k] = GetTagValue(e[1], k):gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+	end
+	for i = 1, #e do Delete(e[i]) end
+	return a
+end
+
+local function run(id)
+	local token = ""
+	local ok, result, err = pcall(function()
+		local a = readCommand(id)
+		token = a.token or ""
+		if not ops[a.op] then return nil, "The companion mod does not know this command. Run live_setup, then restart the level." end
+		return ops[a.op](a)
+	end)
+	if not ok then result, err = nil, "Error in the companion mod: " .. tostring(result) end
+	local reply = obj(result or { error = err })
+	reply.token = token
+	reply.link = LINK_VERSION
+	SetString(PREFIX .. "reply", encode(reply))
+end
+
+function server.init()
+	session = GetInt(PREFIX .. "session") + 1
+	SetInt(PREFIX .. "session", session)
+	-- Commands sent while no level was running are skipped, not replayed.
+	nextId = math.max(1, GetInt(PREFIX .. "next"))
+	while HasFile(commandFile(nextId)) do nextId = nextId + 1 end
+	SetInt(PREFIX .. "next", nextId)
+end
+
+function server.tick(dt)
+	wait = wait - dt
+	if wait > 0 then return end
+	wait = 0.1
+	if HasFile(commandFile(nextId)) then
+		local id = nextId
+		nextId = id + 1
+		SetInt(PREFIX .. "next", nextId)
+		run(id)
+	end
+end
+`;
+
+// src/live.ts
+import crypto3 from "node:crypto";
+import fs8 from "node:fs";
+import path7 from "node:path";
+var POLL_MS = 50;
+var ABANDONED_MS = 6e4;
+function gameModId(mod) {
+  const prefix = { own: "local", builtin: "builtin", workshop: "steam" }[mod.source];
+  return `${prefix}-${mod.folder.toLowerCase().replace(/ /g, "-")}`;
+}
+function installed(ctx) {
+  return fs8.existsSync(path7.join(ctx.config.modsDir, LINK_FOLDER, "main.lua")) ? resolveMod(ctx.config, LINK_FOLDER) : null;
+}
+var files = { "info.txt": LINK_INFO, "main.lua": LINK_LUA };
+function linkState(ctx) {
+  const mod = installed(ctx);
+  if (!mod) return "missing";
+  const same2 = fs8.readFileSync(path7.join(mod.root, "main.lua"), "utf8").replace(/\r\n/g, "\n") === LINK_LUA;
+  return same2 ? "current" : "outdated";
+}
+function installLink(ctx) {
+  const root = path7.join(ctx.config.modsDir, LINK_FOLDER);
+  const before = linkState(ctx);
+  if (before === "current") return { state: "already installed" };
+  const info = path7.join(root, "info.txt");
+  if (fs8.existsSync(root) && !(fs8.existsSync(info) && fs8.readFileSync(info, "utf8").includes("author = teardown-mcp")))
+    throw new ToolError(`A mod folder named "${LINK_FOLDER}" exists that this server did not create, so it was left alone. Rename it first.`);
+  fs8.mkdirSync(path7.join(root, "live"), { recursive: true });
+  const mod = resolveMod(ctx.config, LINK_FOLDER);
+  for (const [name, text2] of Object.entries(files)) {
+    const file = resolveInMod(mod, name);
+    if (ctx.store.exists(file)) ctx.store.read(file);
+    overwrite(ctx, file, text2);
+  }
+  return { state: before === "missing" ? "installed" : "updated" };
+}
+function savedData(ctx, mod) {
+  let text2;
+  try {
+    text2 = fs8.readFileSync(ctx.config.savegame, "utf8");
+  } catch {
+    return {};
+  }
+  const id = gameModId(mod);
+  const start = text2.indexOf(`<${id}>`);
+  const end = text2.indexOf(`</${id}>`, start);
+  if (start < 0 || end < 0) return {};
+  return Object.fromEntries([...text2.slice(start, end).matchAll(/<(\w+) value=(?:"([^"]*)"|'([^']*)')\s*\/>/g)].map((m) => [m[1], decode2(m[2] ?? m[3])]));
+}
+var sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
+var encodeValue = (v) => [...Buffer.from(v)].map((b) => /[\w.,:/-]/.test(String.fromCharCode(b)) && b < 128 ? String.fromCharCode(b) : `%${b.toString(16).padStart(2, "0")}`).join("");
+var lastDone = 0;
+var queue = Promise.resolve();
+function sendLive(ctx, op, args, spawnXml) {
+  const result = queue.then(() => send(ctx, op, args, spawnXml));
+  queue = result.catch(() => {
+  });
+  return result;
+}
+async function send(ctx, op, args, spawnXml) {
+  const mod = installed(ctx);
+  if (!mod) throw new ToolError("The live link is not installed. Run live_setup first.");
+  const dir = path7.join(mod.root, "live");
+  fs8.mkdirSync(dir, { recursive: true });
+  const id = Math.max(Number(savedData(ctx, mod).next) || 1, lastDone + 1);
+  const file = path7.join(dir, `cmd_${id}.xml`);
+  const token = crypto3.randomBytes(8).toString("hex");
+  const temp = path7.join(dir, `.${token}.tmp`);
+  const body = path7.join(dir, `body_${token}.xml`);
+  const values = { ...args, op, token };
+  if (spawnXml !== void 0) values.src = `MOD/live/${path7.basename(body)}`;
+  const tags = Object.entries(values).flatMap(([k, v]) => v === void 0 ? [] : [`${k}=${encodeValue(v)}`]);
+  try {
+    if (spawnXml !== void 0) fs8.writeFileSync(body, spawnXml);
+    fs8.writeFileSync(temp, `<prefab version="2.3.0">
+	<location tags="${tags.join(" ")}"/>
+</prefab>
+`);
+    const old = fs8.statSync(file, { throwIfNoEntry: false });
+    if (old && Date.now() - old.mtimeMs > ABANDONED_MS) fs8.rmSync(file, { force: true });
+    try {
+      fs8.linkSync(temp, file);
+    } catch (e) {
+      if (e.code === "EEXIST") throw new ToolError("Another command is still waiting for the game. Try again in a moment.");
+      throw new ToolError(`Could not write the command: ${errorMessage(e)}`);
+    }
+    fs8.rmSync(temp, { force: true });
+    const deadline = Date.now() + ctx.config.liveTimeoutMs;
+    try {
+      while (Date.now() < deadline) {
+        await sleep2(POLL_MS);
+        const raw = savedData(ctx, mod).reply;
+        if (!raw?.includes(token)) continue;
+        const { token: _, link, error: error2, ...reply } = JSON.parse(raw);
+        lastDone = id;
+        if (error2) throw new ToolError(String(error2));
+        return link === LINK_VERSION ? reply : { ...reply, note: "The game is running another version of the companion mod. Run live_setup, then restart the level." };
+      }
+    } finally {
+      fs8.rmSync(file, { force: true });
+    }
+    const started = Number(savedData(ctx, mod).next) > id;
+    throw new ToolError(
+      started ? "The game picked up the command but sent no reply, so it may or may not have taken effect. Check with live_find." : `The game did not answer, and the command was withdrawn. Check that "${LINK_FOLDER}" is enabled in the Mod Manager, that a level is running and not paused, and that the level was started after enabling it.`
+    );
+  } finally {
+    fs8.rmSync(temp, { force: true });
+    fs8.rmSync(body, { force: true });
+  }
+}
+
+// src/tools/live.ts
+var TEMPORARY = "Changes only the running level: it is gone after a restart, and scene files stay as they are.";
+var target = {
+  id: string2().regex(/^\d+:\d+$/).optional().describe("Object id from live_find or live_spawn. Valid until the level restarts."),
+  tag: string2().regex(/^[^\s=]+$/).optional().describe("Tag name, without a value."),
+  all: boolean2().default(false).describe("With tag: act on every match. Otherwise several matches are refused.")
+};
+var join = (v) => v?.map((n) => n.toFixed(4)).join(",");
+function pick2(a) {
+  if (a.id === void 0 === (a.tag === void 0)) throw new ToolError("Give either id or tag.");
+  return { id: a.id, tag: a.tag, all: a.all ? "1" : void 0 };
+}
+function spawnable(xml) {
+  const { root } = parseXml(`<group>${xml.replace(/^\ufeff?\s*<\?xml.*?\?>/, "")}</group>`);
+  const top = root.children.filter((c) => c instanceof XmlElement);
+  const only = top.length === 1 ? top[0] : null;
+  if (only?.tag === "scene") throw new ToolError("A whole scene cannot be spawned. Give one or more entities, or a prefab.");
+  const parts = only?.tag === "prefab" ? only.children : root.children;
+  if (!parts.some((c) => c instanceof XmlElement)) throw new ToolError("There is no entity in this XML.");
+  return `<prefab version="2.3.0"><group>${parts.map(serializeNode).join("")}</group></prefab>
+`;
+}
+function registerLiveTools(server, ctx) {
+  defineTool(server, "live_setup", {
+    title: "Install the live link",
+    description: `Install or update "${LINK_FOLDER}", a small companion mod that lets the other live_ tools change a level while it runs. The user must enable it once in the Mod Manager.`,
+    input: {},
+    annotations: EDIT
+  }, () => ({
+    ...installLink(ctx),
+    next_steps: `In Teardown, open the Mod Manager, enable "${LINK_FOLDER}" and start a level (restart it if one is running). Then use live_status.`
+  }));
+  defineTool(server, "live_status", {
+    title: "Check the live link",
+    description: "Check whether a running level answers, which level it is and where the player stands.",
+    input: {},
+    annotations: READ
+  }, async () => {
+    const companion_mod = linkState(ctx);
+    if (companion_mod === "missing") return { connected: false, companion_mod, reason: "Run live_setup first." };
+    try {
+      return { connected: true, companion_mod, ...await sendLive(ctx, "ping", {}) };
+    } catch (e) {
+      if (e instanceof ToolError) return { connected: false, companion_mod, reason: e.message };
+      throw e;
+    }
+  });
+  defineTool(server, "live_find", {
+    title: "Find objects in the running level",
+    description: "List objects in the running level, nearest to the player first, or the one the player is looking at. An object is a body with all its shapes, or a single shape of the static world. Names from the scene file do not exist in the game; use tags.",
+    input: {
+      tag: target.tag,
+      looking_at: boolean2().default(false).describe("Only the object under the player's crosshair."),
+      limit: number2().int().min(1).max(100).default(20)
+    },
+    annotations: READ
+  }, ({ tag, looking_at, limit }) => {
+    if (tag !== void 0 && looking_at) throw new ToolError("Use either tag or looking_at.");
+    return sendLive(ctx, "find", { tag, look: looking_at ? "1" : void 0, limit: String(limit) });
+  });
+  defineTool(server, "live_spawn", {
+    title: "Spawn into the running level",
+    description: `Create objects in the running level from XML, or from a prefab file in a mod. ${TEMPORARY} In xml, use BUILT-IN/ assets or voxbox; MOD/ paths only work in a prefab file.`,
+    input: {
+      xml: string2().max(2e5).optional().describe('Entities, such as <voxbox size="10 10 10" color="1 0 0" tags="box"/>. For something that falls, use <body dynamic="true"> around it.'),
+      mod: string2().optional().describe("Mod id that contains the prefab file."),
+      file: string2().optional().describe('Prefab file in that mod, such as "prefab/car.xml".'),
+      pos: vec3.optional().describe("World position in metres; Y is up. Default: the surface the player is looking at."),
+      rot: vec3.optional().describe("Rotation in degrees.")
+    },
+    annotations: EDIT
+  }, ({ xml, mod, file, pos, rot }) => {
+    const place2 = { pos: join(pos), rot: join(rot) };
+    if (xml !== void 0 && mod === void 0 && file === void 0) {
+      if (/["']MOD\//.test(xml)) throw new ToolError("MOD/ paths do not work in xml, because it runs from the companion mod. Save it as a prefab in the mod and give mod and file.");
+      return sendLive(ctx, "spawn", place2, spawnable(xml));
+    }
+    if (xml !== void 0 || mod === void 0 || file === void 0) throw new ToolError("Give either xml, or mod and file.");
+    const prefab = openScene(ctx, mod, file);
+    const { root } = parseXml(ctx.store.peek(prefab));
+    if (root.tag !== "prefab") throw new ToolError(`${prefab.rel} is a ${root.tag}, not a prefab.`);
+    const dropped = root.children.filter((c) => c instanceof XmlElement).length - 1;
+    const sent = sendLive(ctx, "spawn", { ...place2, src: `${gameModId(prefab.mod)}:${prefab.rel}` });
+    return dropped > 0 ? sent.then((r) => ({ ...r, warning: `The game spawns only the first entity of a prefab, so ${dropped} were left out. Put them in one group.` })) : sent;
+  });
+  defineTool(server, "live_move", {
+    title: "Move objects in the running level",
+    description: `Move or turn an object in the running level. ${TEMPORARY}`,
+    input: {
+      ...target,
+      pos: vec3.optional().describe("New world position of the object's origin (its pos in live_find, not its center)."),
+      move_by: vec3.optional().describe("Offset in metres."),
+      rot: vec3.optional().describe("New world rotation in degrees.")
+    },
+    annotations: EDIT
+  }, (a) => {
+    if (!a.pos && !a.move_by && !a.rot) throw new ToolError("Give pos, move_by or rot.");
+    if (a.pos && a.move_by) throw new ToolError("Use either pos or move_by.");
+    if (a.pos && a.all) throw new ToolError("pos would put every match in the same place. Use move_by with all.");
+    return sendLive(ctx, "move", { ...pick2(a), pos: join(a.pos), by: join(a.move_by), rot: join(a.rot) });
+  });
+  defineTool(server, "live_delete", {
+    title: "Delete objects from the running level",
+    description: `Delete an object from the running level. ${TEMPORARY} It cannot be undone except by restarting the level.`,
+    input: target,
+    annotations: REPLACE
+  }, (a) => sendLive(ctx, "delete", pick2(a)));
+}
+
 // src/tools/scenes.ts
 var at = { mod: modArg, file: sceneArg };
 function registerSceneTools(server, ctx) {
@@ -27485,10 +27983,10 @@ function registerSceneTools(server, ctx) {
     annotations: REPLACE
   }, (a) => editScene(ctx, a, !!a.entity.path, (doc) => {
     const el = selectOne(doc, a.entity);
-    const path7 = pathOf(el);
+    const path8 = pathOf(el);
     const xml = serializeNode(el);
     removeElement(el);
-    return { removed: path7, xml: xml.length > 5e3 ? `${xml.slice(0, 5e3)}... (${xml.length} characters)` : xml };
+    return { removed: path8, xml: xml.length > 5e3 ? `${xml.slice(0, 5e3)}... (${xml.length} characters)` : xml };
   }));
   defineTool(server, "read_scene_xml", {
     title: "Read scene XML",
@@ -27566,26 +28064,28 @@ function registerScriptTools(server, ctx) {
     annotations: READ
   }, (a) => {
     const mod = resolveMod(ctx.config, a.mod);
-    const files = a.file ? [openScript(ctx, a.mod, a.file)] : walkMod(mod).filter((f) => f.rel.toLowerCase().endsWith(".lua")).map((f) => resolveInMod(mod, f.rel));
-    const errors = files.flatMap((f) => {
+    const files2 = a.file ? [openScript(ctx, a.mod, a.file)] : walkMod(mod).filter((f) => f.rel.toLowerCase().endsWith(".lua")).map((f) => resolveInMod(mod, f.rel));
+    const errors = files2.flatMap((f) => {
       const { error: error2 } = checkLua(ctx.store.peek(f));
       return error2 ? [{ file: f.rel, ...error2 }] : [];
     });
-    return { ok: !errors.length, checked: files.length, errors };
+    return { ok: !errors.length, checked: files2.length, errors };
   });
 }
 
 // src/server.ts
 var INSTRUCTIONS = `Edits Teardown mod files on disk. Begin with list_mods, then get_scene_tree or scan_mod. Prefer entity tools over write_scene_xml, and run validate_mod after changes.
-It does not control the running editor: the user must reload the level to see scene changes, and saving an older copy in the editor overwrites them. If a tool says a file changed, read it again before editing.
-Every change to an existing file makes a backup, which restore_backup can bring back.`;
+It does not control the editor: the user must reload the level to see scene changes, and saving an older copy in the editor overwrites them. If a tool says a file changed, read it again before editing.
+Every change to an existing file makes a backup, which restore_backup can bring back.
+The live_ tools change a level while it is being played, through a companion mod (live_setup, then live_status). Those changes are temporary; to keep one, also edit the scene file.`;
 function createServer(config3) {
-  const server = new McpServer({ name: "teardown-mcp", title: "Teardown Mod Editor", version: "1.0.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "teardown-mcp", title: "Teardown Mod Editor", version: "1.1.0" }, { instructions: INSTRUCTIONS });
   const ctx = { config: config3, store: new FileStore(config3) };
   registerModTools(server, ctx);
   registerSceneTools(server, ctx);
   registerAssetTools(server, ctx);
   registerScriptTools(server, ctx);
+  registerLiveTools(server, ctx);
   registerResources(server, ctx);
   registerPrompts(server);
   return server;
