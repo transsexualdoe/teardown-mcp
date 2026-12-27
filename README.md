@@ -1,0 +1,85 @@
+# Teardown MCP server
+
+Lets Claude, or any other MCP client, edit Teardown mods: scenes, `.vox` references, `info.txt` and Lua scripts. It also checks a mod for problems before you launch the game.
+
+## Set up
+
+You need Node.js 20 or newer.
+
+```powershell
+git clone https://github.com/transsexualdoe/teardown-mcp.git
+cd teardown-mcp
+npm install
+npm run build
+```
+
+### Claude Desktop
+
+1. Open **Settings > Developer > Edit Config**.
+2. Copy the `teardown` entry from [examples/claude_desktop_config.json](examples/claude_desktop_config.json) into `mcpServers`, with the path to your copy of this folder.
+3. Quit Claude Desktop fully and start it again.
+
+### Claude Code
+
+With the path to your copy:
+
+```powershell
+claude mcp add --scope user teardown -- node C:\path\to\teardown-mcp\dist\index.js
+```
+
+### Settings
+
+Folders are found automatically. To override one, add an `env` block next to `args`:
+
+| Variable | Default |
+|---|---|
+| `TEARDOWN_MODS_DIR` | `Documents\Teardown\mods` |
+| `TEARDOWN_GAME_DIR` | the Steam library that contains Teardown |
+| `TEARDOWN_WORKSHOP_DIR` | the Workshop folder in the Steam libraries |
+| `TEARDOWN_BACKUP_DIR` | `.teardown-mcp\backups` in your user folder |
+
+Without the game installed, everything works except checking and reading `BUILT-IN/` assets.
+
+## Try it
+
+- "Validate my mod and explain what is wrong."
+- "Add three street lights along the road in main.xml, 5 metres apart."
+- "Which .vox files in this mod are unused?"
+
+## What it offers
+
+| Area | Tools |
+|---|---|
+| Mods | `list_mods` `create_mod` `scan_mod` `validate_mod` `get_mod_info` `update_mod_info` `list_backups` `restore_backup` |
+| Scenes | `get_scene_tree` `find_entities` `get_entity` `add_entity` `update_entity` `transform_entity` `move_entity` `duplicate_entity` `remove_entity` `read_scene_xml` `write_scene_xml` |
+| Assets | `list_vox_assets` `inspect_vox` `find_asset_usage` `replace_asset_reference` `check_asset_paths` |
+| Scripts | `read_script` `write_script` `edit_script` `check_lua` |
+
+**Resources:** `teardown://mods`, `teardown://reference/entities`, and `teardown://mods/{mod}/` followed by `info`, `scene/{file}` or `script/{file}`.
+**Prompts:** `new_mod`, `review_mod`, `add_scripted_object`.
+
+An entity is chosen by exactly one of `path` (`scene/group[2]/vox[1]`), `id`, `name` or `tag`. If several match, the edit is refused and the matches are listed.
+
+## How it protects your work
+
+- It writes only inside your mods folder. Built-in and Workshop mods are read-only.
+- Each file is backed up before it is overwritten. The newest 20 backups per file are kept.
+- If a file changed since Claude last read it, for example because you saved in the editor, the edit is refused.
+- Scenes and scripts that would not parse are not saved. A script can be forced with `allow_syntax_errors`.
+- Editing one entity leaves every other line of the scene as it was.
+
+## Limits
+
+- **It edits files, not the open editor.** Reload the level to see changes. If you save an older copy in the editor, it overwrites them.
+- Lua is checked for syntax only, and only the first error in each file is reported.
+- Asset paths that a script builds at run time cannot be checked.
+- Moving an entity to another parent keeps its local position, so it can shift in the world.
+- `.vox` contents can be listed, not edited.
+- Entity rules come from the official mods. An attribute they never use gives a warning, not an error.
+- Validating is limited by disk speed. Most mods take under 2 seconds; a Workshop mod with 171 MB of scene files took 45.
+
+## Development
+
+`npm test` builds the server, then runs unit tests and a full test through a real MCP client in temporary folders. If Teardown is installed, it also reads the official mods, without changing them.
+
+The code is in `src/`: `tools/` holds the MCP tools, `xml.ts` the lossless scene parser, `validate.ts` the mod checks. See [docs/design.md](docs/design.md) for the reasons behind it.

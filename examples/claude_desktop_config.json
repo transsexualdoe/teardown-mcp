@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "teardown": {
+      "command": "node",
+      "args": ["C:\\path\\to\\teardown-mcp\\dist\\index.js"]
+    }
+  }
+}
